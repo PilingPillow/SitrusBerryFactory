@@ -4,7 +4,7 @@
     {
         // Trainer class names
         public static string TrainerClassNameTableOffset = Pointer(0xD80A0);
-        public static string TrainerClassNameEntryLength = Int(0xD);
+        public static string TrainerClassNameEntryLength = Value(0xD);
         // Trainer prize multi
         public static string TrainerClassPrizeMultiTableOffset = Pointer(0x259CC);
         // Trainer addtional data
@@ -23,7 +23,7 @@
         public static string TrainerSpriteYPosTableOffset = Pointer(0x37E78);
 
         // These are all dummy
-        public static string Int(int _) => string.Empty;
+        public static string Value(int _) => string.Empty;
         public static string Pointer(int _) => string.Empty;
         public static string Bool(bool _) => string.Empty;
         public static string ToDo() => string.Empty;
