@@ -57,11 +57,11 @@
     <Compile Include="_forms\MainForm.Designer.cs">
       <DependentUpon>MainForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="_forms\TrainerClassEditor.cs">
+    <Compile Include="_forms\TrainerClass.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="_forms\TrainerClassEditor.Designer.cs">
-      <DependentUpon>TrainerClassEditor.cs</DependentUpon>
+    <Compile Include="_forms\TrainerClass.Designer.cs">
+      <DependentUpon>TrainerClass.cs</DependentUpon>
     </Compile>
     <Compile Include="_helpers\ConvHelper.cs" />
     <Compile Include="_helpers\CtrlHelper.cs" />
@@ -78,6 +78,9 @@
     <Compile Include="_utilities\Constants.cs" />
     <Compile Include="_utilities\EventBinder.cs" />
     <Compile Include="_utilities\SharedData.cs" />
+    <Compile Include="_utilities\_customCtrls\StrTextBox.cs">
+      <SubType>Component</SubType>
+    </Compile>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
@@ -90,8 +93,8 @@
     <EmbeddedResource Include="_forms\MainForm.resx">
       <DependentUpon>MainForm.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="_forms\TrainerClassEditor.resx">
-      <DependentUpon>TrainerClassEditor.cs</DependentUpon>
+    <EmbeddedResource Include="_forms\TrainerClass.resx">
+      <DependentUpon>TrainerClass.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>

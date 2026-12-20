@@ -43,28 +43,28 @@ namespace SitrusBerryFactory._forms
             this.tsmiFreeSpaceFinder = new System.Windows.Forms.ToolStripMenuItem();
             this.tsmiTilesetNoCalculator = new System.Windows.Forms.ToolStripMenuItem();
             this.grpEditors = new System.Windows.Forms.GroupBox();
-            this.lstHistory = new System.Windows.Forms.ListBox();
-            this.btnPokemon = new System.Windows.Forms.Button();
-            this.btnNatDex = new System.Windows.Forms.Button();
-            this.btnRegDex = new System.Windows.Forms.Button();
-            this.btnDexHabitat = new System.Windows.Forms.Button();
-            this.btnDexSort = new System.Windows.Forms.Button();
-            this.btnEggMove = new System.Windows.Forms.Button();
-            this.btnTmHmTutor = new System.Windows.Forms.Button();
-            this.btnRoaming = new System.Windows.Forms.Button();
-            this.btnSwarm = new System.Windows.Forms.Button();
-            this.btnWildEnc = new System.Windows.Forms.Button();
-            this.btnAtlas = new System.Windows.Forms.Button();
-            this.btnOverworld = new System.Windows.Forms.Button();
-            this.btnTileset = new System.Windows.Forms.Button();
-            this.btnMap = new System.Windows.Forms.Button();
-            this.btnMailTxt = new System.Windows.Forms.Button();
-            this.btnItem = new System.Windows.Forms.Button();
             this.btnBattleBg = new System.Windows.Forms.Button();
             this.btnTrade = new System.Windows.Forms.Button();
             this.btnTrainerList = new System.Windows.Forms.Button();
             this.btnTrainerSprite = new System.Windows.Forms.Button();
             this.btnTrainerClass = new System.Windows.Forms.Button();
+            this.btnMailTxt = new System.Windows.Forms.Button();
+            this.btnItem = new System.Windows.Forms.Button();
+            this.btnAtlas = new System.Windows.Forms.Button();
+            this.btnOverworld = new System.Windows.Forms.Button();
+            this.btnTileset = new System.Windows.Forms.Button();
+            this.btnMap = new System.Windows.Forms.Button();
+            this.btnRoaming = new System.Windows.Forms.Button();
+            this.btnSwarm = new System.Windows.Forms.Button();
+            this.btnWildEnc = new System.Windows.Forms.Button();
+            this.btnEggMove = new System.Windows.Forms.Button();
+            this.btnTmHmTutor = new System.Windows.Forms.Button();
+            this.btnDexSort = new System.Windows.Forms.Button();
+            this.btnDexHabitat = new System.Windows.Forms.Button();
+            this.btnRegDex = new System.Windows.Forms.Button();
+            this.btnNatDex = new System.Windows.Forms.Button();
+            this.btnPokemon = new System.Windows.Forms.Button();
+            this.lstHistory = new System.Windows.Forms.ListBox();
             this.msMain.SuspendLayout();
             this.grpEditors.SuspendLayout();
             this.SuspendLayout();
@@ -99,7 +99,7 @@ namespace SitrusBerryFactory._forms
             this.tsmiLoadRom.Name = "tsmiLoadRom";
             this.tsmiLoadRom.Padding = new System.Windows.Forms.Padding(0);
             this.tsmiLoadRom.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.O)));
-            this.tsmiLoadRom.Size = new System.Drawing.Size(172, 20);
+            this.tsmiLoadRom.Size = new System.Drawing.Size(180, 20);
             this.tsmiLoadRom.Text = "Load ROM";
             // 
             // tsmiClearRom
@@ -107,7 +107,7 @@ namespace SitrusBerryFactory._forms
             this.tsmiClearRom.Name = "tsmiClearRom";
             this.tsmiClearRom.Padding = new System.Windows.Forms.Padding(0);
             this.tsmiClearRom.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.R)));
-            this.tsmiClearRom.Size = new System.Drawing.Size(172, 20);
+            this.tsmiClearRom.Size = new System.Drawing.Size(180, 20);
             this.tsmiClearRom.Text = "Clear ROM";
             // 
             // tsmiSave
@@ -152,7 +152,7 @@ namespace SitrusBerryFactory._forms
             this.tsmiUndo.Name = "tsmiUndo";
             this.tsmiUndo.Padding = new System.Windows.Forms.Padding(0);
             this.tsmiUndo.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Z)));
-            this.tsmiUndo.Size = new System.Drawing.Size(143, 20);
+            this.tsmiUndo.Size = new System.Drawing.Size(180, 20);
             this.tsmiUndo.Text = "Undo";
             // 
             // tsmiRedo
@@ -160,7 +160,7 @@ namespace SitrusBerryFactory._forms
             this.tsmiRedo.Name = "tsmiRedo";
             this.tsmiRedo.Padding = new System.Windows.Forms.Padding(0);
             this.tsmiRedo.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Y)));
-            this.tsmiRedo.Size = new System.Drawing.Size(143, 20);
+            this.tsmiRedo.Size = new System.Drawing.Size(180, 20);
             this.tsmiRedo.Text = "Redo";
             // 
             // tsmiTools
@@ -219,177 +219,6 @@ namespace SitrusBerryFactory._forms
             this.grpEditors.TabStop = false;
             this.grpEditors.Text = "Editors";
             // 
-            // lstHistory
-            // 
-            this.lstHistory.FormattingEnabled = true;
-            this.lstHistory.ItemHeight = 15;
-            this.lstHistory.Location = new System.Drawing.Point(20, 332);
-            this.lstHistory.Margin = new System.Windows.Forms.Padding(0);
-            this.lstHistory.Name = "lstHistory";
-            this.lstHistory.ScrollAlwaysVisible = true;
-            this.lstHistory.Size = new System.Drawing.Size(448, 124);
-            this.lstHistory.TabIndex = 2;
-            // 
-            // btnPokemon
-            // 
-            this.btnPokemon.Location = new System.Drawing.Point(20, 28);
-            this.btnPokemon.Margin = new System.Windows.Forms.Padding(0);
-            this.btnPokemon.Name = "btnPokemon";
-            this.btnPokemon.Size = new System.Drawing.Size(128, 23);
-            this.btnPokemon.TabIndex = 0;
-            this.btnPokemon.Text = "Pokemon";
-            this.btnPokemon.UseVisualStyleBackColor = true;
-            // 
-            // btnNatDex
-            // 
-            this.btnNatDex.Location = new System.Drawing.Point(20, 58);
-            this.btnNatDex.Margin = new System.Windows.Forms.Padding(0);
-            this.btnNatDex.Name = "btnNatDex";
-            this.btnNatDex.Size = new System.Drawing.Size(128, 23);
-            this.btnNatDex.TabIndex = 0;
-            this.btnNatDex.Text = "National Pokedex";
-            this.btnNatDex.UseVisualStyleBackColor = true;
-            // 
-            // btnRegDex
-            // 
-            this.btnRegDex.Location = new System.Drawing.Point(20, 88);
-            this.btnRegDex.Margin = new System.Windows.Forms.Padding(0);
-            this.btnRegDex.Name = "btnRegDex";
-            this.btnRegDex.Size = new System.Drawing.Size(128, 23);
-            this.btnRegDex.TabIndex = 0;
-            this.btnRegDex.Text = "Regional Pokedex";
-            this.btnRegDex.UseVisualStyleBackColor = true;
-            // 
-            // btnDexHabitat
-            // 
-            this.btnDexHabitat.Location = new System.Drawing.Point(20, 118);
-            this.btnDexHabitat.Margin = new System.Windows.Forms.Padding(0);
-            this.btnDexHabitat.Name = "btnDexHabitat";
-            this.btnDexHabitat.Size = new System.Drawing.Size(128, 23);
-            this.btnDexHabitat.TabIndex = 0;
-            this.btnDexHabitat.Text = "Pokedex Habitat";
-            this.btnDexHabitat.UseVisualStyleBackColor = true;
-            // 
-            // btnDexSort
-            // 
-            this.btnDexSort.Location = new System.Drawing.Point(20, 148);
-            this.btnDexSort.Margin = new System.Windows.Forms.Padding(0);
-            this.btnDexSort.Name = "btnDexSort";
-            this.btnDexSort.Size = new System.Drawing.Size(128, 23);
-            this.btnDexSort.TabIndex = 0;
-            this.btnDexSort.Text = "Pokedex Sort";
-            this.btnDexSort.UseVisualStyleBackColor = true;
-            // 
-            // btnEggMove
-            // 
-            this.btnEggMove.Location = new System.Drawing.Point(20, 238);
-            this.btnEggMove.Margin = new System.Windows.Forms.Padding(0);
-            this.btnEggMove.Name = "btnEggMove";
-            this.btnEggMove.Size = new System.Drawing.Size(128, 23);
-            this.btnEggMove.TabIndex = 1;
-            this.btnEggMove.Text = "Egg Move";
-            this.btnEggMove.UseVisualStyleBackColor = true;
-            // 
-            // btnTmHmTutor
-            // 
-            this.btnTmHmTutor.Location = new System.Drawing.Point(20, 208);
-            this.btnTmHmTutor.Margin = new System.Windows.Forms.Padding(0);
-            this.btnTmHmTutor.Name = "btnTmHmTutor";
-            this.btnTmHmTutor.Size = new System.Drawing.Size(128, 23);
-            this.btnTmHmTutor.TabIndex = 2;
-            this.btnTmHmTutor.Text = "TM, HM, Tutor";
-            this.btnTmHmTutor.UseVisualStyleBackColor = true;
-            // 
-            // btnRoaming
-            // 
-            this.btnRoaming.Location = new System.Drawing.Point(160, 88);
-            this.btnRoaming.Margin = new System.Windows.Forms.Padding(0);
-            this.btnRoaming.Name = "btnRoaming";
-            this.btnRoaming.Size = new System.Drawing.Size(128, 23);
-            this.btnRoaming.TabIndex = 3;
-            this.btnRoaming.Text = "Roaming";
-            this.btnRoaming.UseVisualStyleBackColor = true;
-            // 
-            // btnSwarm
-            // 
-            this.btnSwarm.Location = new System.Drawing.Point(160, 58);
-            this.btnSwarm.Margin = new System.Windows.Forms.Padding(0);
-            this.btnSwarm.Name = "btnSwarm";
-            this.btnSwarm.Size = new System.Drawing.Size(128, 23);
-            this.btnSwarm.TabIndex = 4;
-            this.btnSwarm.Text = "Swarm";
-            this.btnSwarm.UseVisualStyleBackColor = true;
-            // 
-            // btnWildEnc
-            // 
-            this.btnWildEnc.Location = new System.Drawing.Point(160, 28);
-            this.btnWildEnc.Margin = new System.Windows.Forms.Padding(0);
-            this.btnWildEnc.Name = "btnWildEnc";
-            this.btnWildEnc.Size = new System.Drawing.Size(128, 23);
-            this.btnWildEnc.TabIndex = 5;
-            this.btnWildEnc.Text = "Wild Encounter";
-            this.btnWildEnc.UseVisualStyleBackColor = true;
-            // 
-            // btnAtlas
-            // 
-            this.btnAtlas.Location = new System.Drawing.Point(160, 238);
-            this.btnAtlas.Margin = new System.Windows.Forms.Padding(0);
-            this.btnAtlas.Name = "btnAtlas";
-            this.btnAtlas.Size = new System.Drawing.Size(128, 23);
-            this.btnAtlas.TabIndex = 6;
-            this.btnAtlas.Text = "Atlas";
-            this.btnAtlas.UseVisualStyleBackColor = true;
-            // 
-            // btnOverworld
-            // 
-            this.btnOverworld.Location = new System.Drawing.Point(160, 208);
-            this.btnOverworld.Margin = new System.Windows.Forms.Padding(0);
-            this.btnOverworld.Name = "btnOverworld";
-            this.btnOverworld.Size = new System.Drawing.Size(128, 23);
-            this.btnOverworld.TabIndex = 7;
-            this.btnOverworld.Text = "Overworld";
-            this.btnOverworld.UseVisualStyleBackColor = true;
-            // 
-            // btnTileset
-            // 
-            this.btnTileset.Location = new System.Drawing.Point(160, 178);
-            this.btnTileset.Margin = new System.Windows.Forms.Padding(0);
-            this.btnTileset.Name = "btnTileset";
-            this.btnTileset.Size = new System.Drawing.Size(128, 23);
-            this.btnTileset.TabIndex = 8;
-            this.btnTileset.Text = "Tileset";
-            this.btnTileset.UseVisualStyleBackColor = true;
-            // 
-            // btnMap
-            // 
-            this.btnMap.Location = new System.Drawing.Point(160, 148);
-            this.btnMap.Margin = new System.Windows.Forms.Padding(0);
-            this.btnMap.Name = "btnMap";
-            this.btnMap.Size = new System.Drawing.Size(128, 23);
-            this.btnMap.TabIndex = 9;
-            this.btnMap.Text = "Map";
-            this.btnMap.UseVisualStyleBackColor = true;
-            // 
-            // btnMailTxt
-            // 
-            this.btnMailTxt.Location = new System.Drawing.Point(300, 58);
-            this.btnMailTxt.Margin = new System.Windows.Forms.Padding(0);
-            this.btnMailTxt.Name = "btnMailTxt";
-            this.btnMailTxt.Size = new System.Drawing.Size(128, 23);
-            this.btnMailTxt.TabIndex = 10;
-            this.btnMailTxt.Text = "Mail Text";
-            this.btnMailTxt.UseVisualStyleBackColor = true;
-            // 
-            // btnItem
-            // 
-            this.btnItem.Location = new System.Drawing.Point(300, 28);
-            this.btnItem.Margin = new System.Windows.Forms.Padding(0);
-            this.btnItem.Name = "btnItem";
-            this.btnItem.Size = new System.Drawing.Size(128, 23);
-            this.btnItem.TabIndex = 11;
-            this.btnItem.Text = "Item";
-            this.btnItem.UseVisualStyleBackColor = true;
-            // 
             // btnBattleBg
             // 
             this.btnBattleBg.Location = new System.Drawing.Point(300, 238);
@@ -439,6 +268,177 @@ namespace SitrusBerryFactory._forms
             this.btnTrainerClass.TabIndex = 16;
             this.btnTrainerClass.Text = "Trainer Class";
             this.btnTrainerClass.UseVisualStyleBackColor = true;
+            // 
+            // btnMailTxt
+            // 
+            this.btnMailTxt.Location = new System.Drawing.Point(300, 58);
+            this.btnMailTxt.Margin = new System.Windows.Forms.Padding(0);
+            this.btnMailTxt.Name = "btnMailTxt";
+            this.btnMailTxt.Size = new System.Drawing.Size(128, 23);
+            this.btnMailTxt.TabIndex = 10;
+            this.btnMailTxt.Text = "Mail Text";
+            this.btnMailTxt.UseVisualStyleBackColor = true;
+            // 
+            // btnItem
+            // 
+            this.btnItem.Location = new System.Drawing.Point(300, 28);
+            this.btnItem.Margin = new System.Windows.Forms.Padding(0);
+            this.btnItem.Name = "btnItem";
+            this.btnItem.Size = new System.Drawing.Size(128, 23);
+            this.btnItem.TabIndex = 11;
+            this.btnItem.Text = "Item";
+            this.btnItem.UseVisualStyleBackColor = true;
+            // 
+            // btnAtlas
+            // 
+            this.btnAtlas.Location = new System.Drawing.Point(160, 238);
+            this.btnAtlas.Margin = new System.Windows.Forms.Padding(0);
+            this.btnAtlas.Name = "btnAtlas";
+            this.btnAtlas.Size = new System.Drawing.Size(128, 23);
+            this.btnAtlas.TabIndex = 6;
+            this.btnAtlas.Text = "Atlas";
+            this.btnAtlas.UseVisualStyleBackColor = true;
+            // 
+            // btnOverworld
+            // 
+            this.btnOverworld.Location = new System.Drawing.Point(160, 208);
+            this.btnOverworld.Margin = new System.Windows.Forms.Padding(0);
+            this.btnOverworld.Name = "btnOverworld";
+            this.btnOverworld.Size = new System.Drawing.Size(128, 23);
+            this.btnOverworld.TabIndex = 7;
+            this.btnOverworld.Text = "Overworld";
+            this.btnOverworld.UseVisualStyleBackColor = true;
+            // 
+            // btnTileset
+            // 
+            this.btnTileset.Location = new System.Drawing.Point(160, 178);
+            this.btnTileset.Margin = new System.Windows.Forms.Padding(0);
+            this.btnTileset.Name = "btnTileset";
+            this.btnTileset.Size = new System.Drawing.Size(128, 23);
+            this.btnTileset.TabIndex = 8;
+            this.btnTileset.Text = "Tileset";
+            this.btnTileset.UseVisualStyleBackColor = true;
+            // 
+            // btnMap
+            // 
+            this.btnMap.Location = new System.Drawing.Point(160, 148);
+            this.btnMap.Margin = new System.Windows.Forms.Padding(0);
+            this.btnMap.Name = "btnMap";
+            this.btnMap.Size = new System.Drawing.Size(128, 23);
+            this.btnMap.TabIndex = 9;
+            this.btnMap.Text = "Map";
+            this.btnMap.UseVisualStyleBackColor = true;
+            // 
+            // btnRoaming
+            // 
+            this.btnRoaming.Location = new System.Drawing.Point(160, 88);
+            this.btnRoaming.Margin = new System.Windows.Forms.Padding(0);
+            this.btnRoaming.Name = "btnRoaming";
+            this.btnRoaming.Size = new System.Drawing.Size(128, 23);
+            this.btnRoaming.TabIndex = 3;
+            this.btnRoaming.Text = "Roaming";
+            this.btnRoaming.UseVisualStyleBackColor = true;
+            // 
+            // btnSwarm
+            // 
+            this.btnSwarm.Location = new System.Drawing.Point(160, 58);
+            this.btnSwarm.Margin = new System.Windows.Forms.Padding(0);
+            this.btnSwarm.Name = "btnSwarm";
+            this.btnSwarm.Size = new System.Drawing.Size(128, 23);
+            this.btnSwarm.TabIndex = 4;
+            this.btnSwarm.Text = "Swarm";
+            this.btnSwarm.UseVisualStyleBackColor = true;
+            // 
+            // btnWildEnc
+            // 
+            this.btnWildEnc.Location = new System.Drawing.Point(160, 28);
+            this.btnWildEnc.Margin = new System.Windows.Forms.Padding(0);
+            this.btnWildEnc.Name = "btnWildEnc";
+            this.btnWildEnc.Size = new System.Drawing.Size(128, 23);
+            this.btnWildEnc.TabIndex = 5;
+            this.btnWildEnc.Text = "Wild Encounter";
+            this.btnWildEnc.UseVisualStyleBackColor = true;
+            // 
+            // btnEggMove
+            // 
+            this.btnEggMove.Location = new System.Drawing.Point(20, 238);
+            this.btnEggMove.Margin = new System.Windows.Forms.Padding(0);
+            this.btnEggMove.Name = "btnEggMove";
+            this.btnEggMove.Size = new System.Drawing.Size(128, 23);
+            this.btnEggMove.TabIndex = 1;
+            this.btnEggMove.Text = "Egg Move";
+            this.btnEggMove.UseVisualStyleBackColor = true;
+            // 
+            // btnTmHmTutor
+            // 
+            this.btnTmHmTutor.Location = new System.Drawing.Point(20, 208);
+            this.btnTmHmTutor.Margin = new System.Windows.Forms.Padding(0);
+            this.btnTmHmTutor.Name = "btnTmHmTutor";
+            this.btnTmHmTutor.Size = new System.Drawing.Size(128, 23);
+            this.btnTmHmTutor.TabIndex = 2;
+            this.btnTmHmTutor.Text = "TM, HM, Tutor";
+            this.btnTmHmTutor.UseVisualStyleBackColor = true;
+            // 
+            // btnDexSort
+            // 
+            this.btnDexSort.Location = new System.Drawing.Point(20, 148);
+            this.btnDexSort.Margin = new System.Windows.Forms.Padding(0);
+            this.btnDexSort.Name = "btnDexSort";
+            this.btnDexSort.Size = new System.Drawing.Size(128, 23);
+            this.btnDexSort.TabIndex = 0;
+            this.btnDexSort.Text = "Pokédex Sort";
+            this.btnDexSort.UseVisualStyleBackColor = true;
+            // 
+            // btnDexHabitat
+            // 
+            this.btnDexHabitat.Location = new System.Drawing.Point(20, 118);
+            this.btnDexHabitat.Margin = new System.Windows.Forms.Padding(0);
+            this.btnDexHabitat.Name = "btnDexHabitat";
+            this.btnDexHabitat.Size = new System.Drawing.Size(128, 23);
+            this.btnDexHabitat.TabIndex = 0;
+            this.btnDexHabitat.Text = "Pokédex Habitat";
+            this.btnDexHabitat.UseVisualStyleBackColor = true;
+            // 
+            // btnRegDex
+            // 
+            this.btnRegDex.Location = new System.Drawing.Point(20, 88);
+            this.btnRegDex.Margin = new System.Windows.Forms.Padding(0);
+            this.btnRegDex.Name = "btnRegDex";
+            this.btnRegDex.Size = new System.Drawing.Size(128, 23);
+            this.btnRegDex.TabIndex = 0;
+            this.btnRegDex.Text = "Regional Pokédex";
+            this.btnRegDex.UseVisualStyleBackColor = true;
+            // 
+            // btnNatDex
+            // 
+            this.btnNatDex.Location = new System.Drawing.Point(20, 58);
+            this.btnNatDex.Margin = new System.Windows.Forms.Padding(0);
+            this.btnNatDex.Name = "btnNatDex";
+            this.btnNatDex.Size = new System.Drawing.Size(128, 23);
+            this.btnNatDex.TabIndex = 0;
+            this.btnNatDex.Text = "National Pokédex";
+            this.btnNatDex.UseVisualStyleBackColor = true;
+            // 
+            // btnPokemon
+            // 
+            this.btnPokemon.Location = new System.Drawing.Point(20, 28);
+            this.btnPokemon.Margin = new System.Windows.Forms.Padding(0);
+            this.btnPokemon.Name = "btnPokemon";
+            this.btnPokemon.Size = new System.Drawing.Size(128, 23);
+            this.btnPokemon.TabIndex = 0;
+            this.btnPokemon.Text = "Pokémon";
+            this.btnPokemon.UseVisualStyleBackColor = true;
+            // 
+            // lstHistory
+            // 
+            this.lstHistory.FormattingEnabled = true;
+            this.lstHistory.ItemHeight = 15;
+            this.lstHistory.Location = new System.Drawing.Point(20, 332);
+            this.lstHistory.Margin = new System.Windows.Forms.Padding(0);
+            this.lstHistory.Name = "lstHistory";
+            this.lstHistory.ScrollAlwaysVisible = true;
+            this.lstHistory.Size = new System.Drawing.Size(448, 124);
+            this.lstHistory.TabIndex = 2;
             // 
             // MainForm
             // 
