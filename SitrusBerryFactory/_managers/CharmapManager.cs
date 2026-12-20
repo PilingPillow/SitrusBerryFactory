@@ -10,14 +10,11 @@ namespace SitrusBerryFactory._managers
 {
     public sealed class CharmapManager
     {
-        private readonly TrieNode<byte, string> _byteTrieRoot = null;
-        private readonly TrieNode<char, byte[]> _stringTrieRoot = null;
+        private readonly TrieNode<byte, string> _byteTrieRoot = new TrieNode<byte, string>();
+        private readonly TrieNode<char, byte[]> _stringTrieRoot = new TrieNode<char, byte[]>();
 
         public CharmapManager(string filePath)
         {
-            _byteTrieRoot = new TrieNode<byte, string>();
-            _stringTrieRoot = new TrieNode<char, byte[]>();
-
             foreach (string line in File.ReadLines(filePath, Encoding.UTF8))
             {
                 // Ignore blank lines
