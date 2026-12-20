@@ -86,8 +86,8 @@ namespace SitrusBerryFactory._managers._entry
             Func<T, FieldValueHolder, byte[]> converter = null)
         {
             BinaryData = converter != null
-                    ? converter(newValue, this)
-                    : FieldValueConv.ConvModelToBytes(newValue, this);
+                ? converter(newValue, this)
+                : FieldValueConv.ConvModelToBytes(newValue, this);
         }
     }
 
