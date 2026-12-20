@@ -13,8 +13,8 @@ namespace SitrusBerryFactory._helpers
         public static string RemoveSpace(this string str, bool spaceIfEmpty = false)
         {
             string validStr = str ?? "";
+            var sb = new StringBuilder();
 
-            var sb = new StringBuilder(validStr.Length);
             foreach (char c in validStr)
             {
                 if (!char.IsWhiteSpace(c))
@@ -60,19 +60,19 @@ namespace SitrusBerryFactory._helpers
             }
 
             int newLength = vaildArray.Length + padCount;
-            byte[] dest = new byte[newLength];
-            Buffer.BlockCopy(vaildArray, 0, dest, 0, vaildArray.Length);
+            byte[] result = new byte[newLength];
+            Buffer.BlockCopy(vaildArray, 0, result, 0, vaildArray.Length);
 
             // If padding char is not default
             if (pad != CharConstant.Padding)
             {
                 for (int i = vaildArray.Length; i < newLength; i++)
                 {
-                    dest[i] = pad;
+                    result[i] = pad;
                 }
             }
 
-            return dest;
+            return result;
         }
     }
 }
