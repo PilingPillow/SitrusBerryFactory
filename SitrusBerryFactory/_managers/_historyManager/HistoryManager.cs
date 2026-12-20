@@ -6,17 +6,12 @@ namespace SitrusBerryFactory._managers._historyManager
     public sealed class HistoryManager
     {
         public event EventHandler StateChanged = null;
-        public readonly List<ICommand> CommandList = null;
+        public readonly List<ICommand> CommandList = new List<ICommand>();
         public int CurrentIndex = 0;
 
         // Checks whether Undo or Redo is available
         public bool CanUndo => CurrentIndex > 0;
         public bool CanRedo => CurrentIndex < CommandList.Count;
-
-        public HistoryManager()
-        {
-            CommandList = new List<ICommand>();
-        }
 
         public void PushCommand(ICommand command)
         {
