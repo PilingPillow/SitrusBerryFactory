@@ -7,31 +7,31 @@ using System.Windows.Forms;
 using SitrusBerryFactory._helpers;
 using SitrusBerryFactory._utilities;
 
-namespace SitrusBerryFactory._managers._record
+namespace SitrusBerryFactory._managers._entry
 {
     /// <summary>
     /// The order of separated values in each line.
     /// </summary>
-    public enum RecordDataOrder
+    public enum FieldDataOrder
     {
         KeyName,
-        RecordKind,
+        FieldKind,
         AttrKinds,
     }
 
-    public sealed class RecordData
+    public sealed class FieldData
     {
         public string Key { get; }
-        public RecordKind Record { get; }
+        public FieldKind Field { get; }
         public Dictionary<AttrKind, string[]> Attrs { get; }
 
-        public RecordData(
+        public FieldData(
             string key,
-            RecordKind record,
+            FieldKind field,
             Dictionary<AttrKind, string[]> attrs)
         {
             Key = key;
-            Record = record;
+            Field = field;
             Attrs = attrs;
         }
     }
@@ -39,12 +39,12 @@ namespace SitrusBerryFactory._managers._record
     public static class DefFileReader
     {
         /// <summary>
-        /// Parses a file and returns a list of RecordData.
+        /// Parses a file and returns a list of FieldData ( an Entry ).
         /// </summary>
-        public static List<RecordData> Create(string fileName)
+        public static List<FieldData> Create(string fileName)
         {
             var splitLines = ReadFile(fileName);
-            return ReadRecords(splitLines);
+            return ReadFields(splitLines);
         }
 
         private static List<string[]> ReadFile(string fileName)
@@ -79,20 +79,20 @@ namespace SitrusBerryFactory._managers._record
             return splitLines;
         }
 
-        private static List<RecordData> ReadRecords(List<string[]> splitLines)
+        private static List<FieldData> ReadFields(List<string[]> splitLines)
         {
-            var recordDataList = new List<RecordData>();
+            var fieldDataList = new List<FieldData>();
 
             foreach (var line in splitLines)
             {
-                string key = line[(int)RecordDataOrder.KeyName];
+                string key = line[(int)FieldDataOrder.KeyName];
 
-                string recordStr = line[(int)RecordDataOrder.RecordKind];
-                var recordKind = (RecordKind)Enum.Parse(typeof(RecordKind), recordStr);
+                string fieldStr = line[(int)FieldDataOrder.FieldKind];
+                var fieldKind = (FieldKind)Enum.Parse(typeof(FieldKind), fieldStr);
 
                 // Read the attribute
                 var attrs = new Dictionary<AttrKind, string[]>();
-                for (int i = (int)RecordDataOrder.AttrKinds; i < line.Length; i++)
+                for (int i = (int)FieldDataOrder.AttrKinds; i < line.Length; i++)
                 {
                     string attrStr = line[i];
 
@@ -116,10 +116,10 @@ namespace SitrusBerryFactory._managers._record
                     attrs[attrKind] = argParts;
                 }
 
-                recordDataList.Add(new RecordData(key, recordKind, attrs));
+                fieldDataList.Add(new FieldData(key, fieldKind, attrs));
             }
 
-            return recordDataList;
+            return fieldDataList;
         }
     }
 }
