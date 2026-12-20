@@ -136,7 +136,7 @@ namespace SitrusBerryFactory._helpers
         /// <summary>
         /// Loads ComboBox items from file in the format "[XX]ItemName".
         /// </summary>
-        public static void LoadComboBoxFromFile(params (ComboBox Cmb, string Path)[] targets)
+        public static void LoadCmbFromFile(params (ComboBox Cmb, string Path)[] targets)
         {
             foreach (var target in targets)
             {
