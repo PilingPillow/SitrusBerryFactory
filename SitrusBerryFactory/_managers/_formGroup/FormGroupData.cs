@@ -7,13 +7,9 @@ namespace SitrusBerryFactory._managers._formGroup
 {
     public sealed class FormGroupData
     {
-        public event EventHandler<Form> RefreshRequested = null; // To refresh other editors in the same group
-        public dynamic CommonData = null;
-
-        public FormGroupData()
-        {
-            CommonData = new ExpandoObject();
-        }
+        // To refresh other editors in the same group
+        public event EventHandler<IEnumerable<Form>> RefreshRequested = null;
+        public dynamic CommonData = new ExpandoObject();
 
         public void ClearData()
         {
@@ -24,9 +20,9 @@ namespace SitrusBerryFactory._managers._formGroup
         /// <summary>
         /// Request UI refresh in other editors.
         /// </summary>
-        public void RefreshOtherEditors(Form senderForm)
+        public void RefreshOtherEditors(IEnumerable<Form> senderForms)
         {
-            RefreshRequested?.Invoke(this, senderForm);
+            RefreshRequested?.Invoke(this, senderForms ?? Array.Empty<Form>());
         }
     }
 }

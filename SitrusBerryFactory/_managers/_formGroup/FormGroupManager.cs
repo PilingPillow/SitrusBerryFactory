@@ -8,7 +8,8 @@ namespace SitrusBerryFactory._managers._formGroup
 {
     public sealed class FormGroupManager
     {
-        public event EventHandler Closed = null; // Updates the main form state
+        // Updates the main form state
+        public event EventHandler Closed = null;
         private Form _owner = null;
         private List<Form> _editors = null;
         private FormGroupData _data = null;
@@ -51,12 +52,16 @@ namespace SitrusBerryFactory._managers._formGroup
         /// <summary>
         /// Refresh the UI of each editor, optionally excluding one form.
         /// </summary>
-        public void RefreshForms(object sender = null, Form excludeForm = null)
+        public void RefreshForms(object sender = null, IEnumerable<Form> excludeForms = null)
         {
+            var excluded = excludeForms != null
+                ? new HashSet<Form>(excludeForms)
+                : null;
+
             foreach (var form in _editors)
             {
                 // Skip the excluded form to prevent unnecessary refreshes
-                if (excludeForm != null && ReferenceEquals(form, excludeForm))
+                if (excluded != null && excluded.Contains(form))
                 {
                     continue;
                 }
