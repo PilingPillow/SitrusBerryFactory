@@ -9,21 +9,15 @@ namespace SitrusBerryFactory._managers
 {
     public sealed class ConfigManager
     {
-        private readonly Dictionary<string, int> _intCache = null;
-        private readonly Dictionary<string, bool> _boolCache = null;
+        private readonly Dictionary<string, int> _intCache = new Dictionary<string, int>();
+        private readonly Dictionary<string, bool> _boolCache = new Dictionary<string, bool>();
 
         private enum InterpType
         {
-            Int,
+            Value,
             Pointer,
             Bool,
             ToDo,
-        }
-
-        private enum PartOffset
-        {
-            KeyName = 3,
-            KindAndArg = 5,
         }
 
         private sealed class ConfigContext
@@ -54,9 +48,6 @@ namespace SitrusBerryFactory._managers
 
         public ConfigManager(string filePath)
         {
-            _intCache = new Dictionary<string, int>();
-            _boolCache = new Dictionary<string, bool>();
-
             foreach (string line in File.ReadLines(filePath, Encoding.UTF8))
             {
                 if (!TrySplitLine(line, out ConfigContext context))
@@ -66,7 +57,7 @@ namespace SitrusBerryFactory._managers
 
                 switch (context.Kind)
                 {
-                    case InterpType.Int:
+                    case InterpType.Value:
                         int value = ParseToNumber(context.Arg);
                         _intCache[context.Key] = value;
                         break;
@@ -81,6 +72,8 @@ namespace SitrusBerryFactory._managers
                         bool result = Convert.ToBoolean(context.Arg);
                         _boolCache[context.Key] = result;
                         break;
+                    case InterpType.ToDo:
+                        break;
                 }
             }
 
@@ -93,6 +86,7 @@ namespace SitrusBerryFactory._managers
                     return ConvHelper.ParseHexToInt(hexPart);
                 }
 
+                // Decimal
                 return Convert.ToInt32(str.RemoveSpace());
             }
         }
@@ -101,23 +95,22 @@ namespace SitrusBerryFactory._managers
         {
             context = null;
 
-            if (string.IsNullOrWhiteSpace(line) || line.StartsWith("//"))
+            if (string.IsNullOrWhiteSpace(line))
             {
                 return false;
             }
 
             // Whether contain '='
-            string trimmed = line.Trim();
-            int eqIndex = trimmed.IndexOf('=');
+            int eqIndex = line.IndexOf('=');
             if (eqIndex < 0)
             {
                 return false;
             }
-            var leftSide = trimmed.Substring(0, eqIndex).Trim();
-            var rightSide = trimmed.Substring(eqIndex + 1).RemoveSpace();
+            var leftSide = line.Substring(0, eqIndex).Trim();
+            var rightSide = line.Substring(eqIndex + 1).RemoveSpace();
 
             // Split at ' '
-            string[] leftTokens = leftSide.Split( );
+            string[] leftTokens = leftSide.Split(' ');
             // Get the key name
             var key = leftTokens[leftTokens.Length - 1];
 
