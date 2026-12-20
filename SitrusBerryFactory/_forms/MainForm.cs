@@ -8,7 +8,7 @@ using System.Windows.Forms;
 using SitrusBerryFactory._helpers;
 using SitrusBerryFactory._managers;
 using SitrusBerryFactory._managers._formGroup;
-using SitrusBerryFactory._managers._historyManager;
+using SitrusBerryFactory._managers._history;
 using SitrusBerryFactory._utilities;
 
 namespace SitrusBerryFactory._forms

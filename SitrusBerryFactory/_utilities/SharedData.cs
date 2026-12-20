@@ -1,5 +1,5 @@
 ﻿using SitrusBerryFactory._managers;
-using SitrusBerryFactory._managers._historyManager;
+using SitrusBerryFactory._managers._history;
 
 namespace SitrusBerryFactory._utilities
 {

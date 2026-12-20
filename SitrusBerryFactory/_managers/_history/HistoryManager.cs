@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace SitrusBerryFactory._managers._historyManager
+namespace SitrusBerryFactory._managers._history
 {
     public sealed class HistoryManager
     {
