@@ -239,7 +239,7 @@ namespace SitrusBerryFactory._forms
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedToolWindow;
             this.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.Name = "TrainerClass";
-            this.Text = "TrainerClass";
+            this.Text = "Trainer Class";
             ((System.ComponentModel.ISupportInitialize)(this.nudClassNameIndex)).EndInit();
             this.grpClassData.ResumeLayout(false);
             this.grpClassData.PerformLayout();
