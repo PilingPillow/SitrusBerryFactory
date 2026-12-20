@@ -6,6 +6,9 @@ namespace SitrusBerryFactory._helpers
 {
     public static class DrawExternalBorder
     {
+        /// <summary>
+        /// Maps parent controls to child controls with external borders.
+        /// </summary>
         private static readonly Dictionary<Control, List<Control>> _externalBorders = new Dictionary<Control, List<Control>>();
 
         /// <summary>
