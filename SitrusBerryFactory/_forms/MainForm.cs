@@ -15,8 +15,8 @@ namespace SitrusBerryFactory._forms
 {
     public partial class MainForm : Form
     {
-        private EventBinder _eventBinder = null;
-        private Dictionary<ToolStripMenuItem, Form> _openToolForms = null;
+        private EventBinder _eventBinder = new EventBinder();
+        private Dictionary<ToolStripMenuItem, Form> _openToolForms = new Dictionary<ToolStripMenuItem, Form>();
         private FormGroupManager _formGroupManager = null;
 
         // Rom
@@ -36,10 +36,7 @@ namespace SitrusBerryFactory._forms
         public MainForm()
         {
             InitializeComponent();
-            SharedData.History = new HistoryManager(); // for controls
-
-            _eventBinder = new EventBinder();
-            _openToolForms = new Dictionary<ToolStripMenuItem, Form>();
+            SharedData.History = new HistoryManager();
 
             InitializeControls();
             InitializeEventHandlers();
@@ -75,8 +72,8 @@ namespace SitrusBerryFactory._forms
                         _isRomLoaded = true;
 
                         // Initialize other data
-                        SharedData.Config = new ConfigManager(_configPath);
                         SharedData.Charmap = new CharmapManager(_charmapPath);
+                        SharedData.Config = new ConfigManager(_configPath);
 
                         UpdateMainFormUI();
                     }
@@ -178,8 +175,8 @@ namespace SitrusBerryFactory._forms
             bool isEditorOpen = _formGroupManager != null;
 
             // Before ROM load and editor launch
-            bool canLoadConfig = !isRomLoaded && !isEditorOpen;
-            tsmiLoadRom.Enabled = canLoadConfig;
+            bool canLoadRom = !isRomLoaded && !isEditorOpen;
+            tsmiLoadRom.Enabled = canLoadRom;
 
             // After ROM load, before editor launch
             bool canOpenEditor = isRomLoaded && !isEditorOpen;
@@ -199,19 +196,12 @@ namespace SitrusBerryFactory._forms
 
         private void EditorButton_Click(object sender, EventArgs e)
         {
-            if (!(sender is Button button))
-            {
-                return;
-            }
-
             // Remove the "btn" prefix
-            string groupName = button.Name.Substring(PrefixConstant.Button.Length);
+            var btn = (Button)sender;
+            string groupName = btn.Name.Substring(PrefixConstant.Button.Length);
 
             // Get the group name
-            if (!Enum.TryParse(groupName, out FormGroup group))
-            {
-                return;
-            }
+            var group = (FormGroup)Enum.Parse(typeof(FormGroup), groupName);
 
             // Create the form group
             _formGroupManager = new FormGroupManager(this, group);
@@ -227,10 +217,8 @@ namespace SitrusBerryFactory._forms
 
         private void SaveFunc_Click(object sender, EventArgs e)
         {
-            if (!(sender is ToolStripMenuItem item) || !(item.Tag is SaveMode mode))
-            {
-                return;
-            }
+            var item = (ToolStripMenuItem)sender;
+            var mode = (SaveMode)item.Tag;
 
             if (mode == SaveMode.SaveOver)
             {
@@ -298,11 +286,8 @@ namespace SitrusBerryFactory._forms
             {
                 return;
             }
-            if (!(lstHistory.Items[e.Index] is ICommand command))
-            {
-                return;
-            }
 
+            var command = (ICommand)lstHistory.Items[e.Index];
             bool isFuture = e.Index >= SharedData.History.CurrentIndex;
             e.DrawBackground();
             Color textColor = GetHistoryTextColor();
@@ -339,10 +324,7 @@ namespace SitrusBerryFactory._forms
 
         private void ToolMenuItem_Click(object sender, EventArgs e)
         {
-            if (!(sender is ToolStripMenuItem item))
-            {
-                return;
-            }
+            var item = (ToolStripMenuItem)sender;
 
             // If the tool is already open
             if (_openToolForms.TryGetValue(item, out Form existingForm))
