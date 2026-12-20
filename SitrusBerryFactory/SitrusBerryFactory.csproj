@@ -57,6 +57,12 @@
     <Compile Include="_forms\MainForm.Designer.cs">
       <DependentUpon>MainForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="_forms\TrainerClassEditor.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="_forms\TrainerClassEditor.Designer.cs">
+      <DependentUpon>TrainerClassEditor.cs</DependentUpon>
+    </Compile>
     <Compile Include="_helpers\ConvHelper.cs" />
     <Compile Include="_helpers\CtrlHelper.cs" />
     <Compile Include="_helpers\DrawExternalBorder.cs" />
@@ -83,6 +89,9 @@
     </Compile>
     <EmbeddedResource Include="_forms\MainForm.resx">
       <DependentUpon>MainForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="_forms\TrainerClassEditor.resx">
+      <DependentUpon>TrainerClassEditor.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
