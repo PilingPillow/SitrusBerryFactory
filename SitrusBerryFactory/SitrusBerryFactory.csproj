@@ -72,6 +72,7 @@
     <Compile Include="_helpers\LinkRbToCtrl.cs" />
     <Compile Include="_managers\CharmapManager.cs" />
     <Compile Include="_managers\ConfigManager.cs" />
+    <Compile Include="_managers\_entry\EntryManager.cs" />
     <Compile Include="_managers\_entry\FieldValueConv.cs" />
     <Compile Include="_managers\_formGroup\FormGroupData.cs" />
     <Compile Include="_managers\_formGroup\FormGroupDefinitions.cs" />
