@@ -72,6 +72,7 @@
     <Compile Include="_helpers\LinkRbToCtrl.cs" />
     <Compile Include="_managers\CharmapManager.cs" />
     <Compile Include="_managers\ConfigManager.cs" />
+    <Compile Include="_managers\_entry\FieldValueConv.cs" />
     <Compile Include="_managers\_formGroup\FormGroupData.cs" />
     <Compile Include="_managers\_formGroup\FormGroupDefinitions.cs" />
     <Compile Include="_managers\_formGroup\FormGroupManager.cs" />
@@ -96,9 +97,11 @@
     </Compile>
     <EmbeddedResource Include="_forms\MainForm.resx">
       <DependentUpon>MainForm.cs</DependentUpon>
+      <SubType>Designer</SubType>
     </EmbeddedResource>
     <EmbeddedResource Include="_forms\TrainerClass.resx">
       <DependentUpon>TrainerClass.cs</DependentUpon>
+      <SubType>Designer</SubType>
     </EmbeddedResource>
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>

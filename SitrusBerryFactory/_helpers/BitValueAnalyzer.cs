@@ -14,7 +14,7 @@
 
     public static class BitValueAnalyzer
     {
-        public static long GetBitValue(
+        public static int GetBitValue(
             this byte[] source,
             int offset,
             int byteLength,
