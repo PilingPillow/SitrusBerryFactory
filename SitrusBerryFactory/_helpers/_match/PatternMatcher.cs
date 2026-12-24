@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using SitrusBerryFactory._utilities;
 
-namespace SitrusBerryFactory._helpers._matchHelper
+namespace SitrusBerryFactory._helpers._match
 {
     public static class PatternMatcher
     {

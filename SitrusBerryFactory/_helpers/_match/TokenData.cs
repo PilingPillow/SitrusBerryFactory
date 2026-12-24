@@ -1,4 +1,4 @@
-﻿namespace SitrusBerryFactory._helpers._matchHelper
+﻿namespace SitrusBerryFactory._helpers._match
 {
     /*
         example:

@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Windows.Forms;
-using SitrusBerryFactory._helpers._matchHelper;
+using SitrusBerryFactory._helpers;
+using SitrusBerryFactory._helpers._match;
 using SitrusBerryFactory._managers._formGroup;
 using SitrusBerryFactory._managers._entry;
 using SitrusBerryFactory._utilities;
@@ -90,11 +91,163 @@ namespace SitrusBerryFactory._forms
             _prizeMulti = new Table("TrainerClassPrizeMultiEntry", tableOffset, entryCount);
         }
 
+        private void InitializeControls()
+        {
+            nudClassNameIndex.ReadOnly = true;
+            nudClassNameIndex.Increment = 0;
+            nudClassNameIndex.Maximum = (decimal)byte.MaxValue;
+
+            // Just in case
+            UpdateClassNameComboBox();
+
+            // txtClassNameStr
+            txtClassNameStr.CharmapManager = SharedData.Charmap;
+            txtClassNameStr.AllowedLength = _classNameEntryLength; // same
+            txtClassNameStr.NeedTerminator = true;
+
+            // nudPrizeMulti
+            nudPrizeMulti.Maximum = (decimal)byte.MaxValue;
+
+            // Extra data
+            grpExtraData.SetControlsEnabled(false);
+            if (!_isEncMusicEnabled &&
+                !_isBattleMusicEnabled &&
+                !_isPokeBallEnabled &&
+                !_isBaseIvEnabled)
+            {
+                return;
+            }
+
+            grpExtraData.Enabled = true;
+            if (_isEncMusicEnabled)
+            {
+                lblEncMusic.Enabled = true;
+                nudEncMusic.Enabled = true;
+                nudEncMusic.Maximum = (decimal)ushort.MaxValue;
+            }
+            if (_isBattleMusicEnabled)
+            {
+                lblBattleMusic.Enabled = true;
+                nudBattleMusic.Enabled = true;
+                nudBattleMusic.Maximum = (decimal)ushort.MaxValue;
+            }
+            if (_isPokeBallEnabled)
+            {
+                lblPokeBall.Enabled = true;
+                nudPokeBall.Enabled = true;
+                nudPokeBall.Maximum = (decimal)byte.MaxValue;
+            }
+            if (_isBaseIvEnabled)
+            {
+                lblBaseIv.Enabled = true;
+                nudBaseIv.Enabled = true;
+                nudBaseIv.Maximum = (decimal)byte.MaxValue;
+            }
+        }
+
+        private void InitializeEventHandlers()
+        {
+ 
+        }
 
         public void RefreshUI()
         {
             // LoadDataToUI(_currentClassNameIndex);
             // UpdateClassNameComboBox();
+        }
+
+        private void LoadDataToUI(int index)
+        {
+            // Update the current index
+            _currentClassNameIndex = index;
+            cmbClassNameIndex.SelectedIndex = index;
+            nudClassNameIndex.Value = (decimal)index;
+
+            // Class Name
+            txtClassNameStr.Text =
+                _classNameEntry.Entries[index].AsDynamic().ClassNameStr.GetData<string>();
+
+
+            /*
+             * 
+            // Prize Multi, need to calculate the proper index
+            int calcIndex = CalcClassPrizeMultiIndex(index);
+            nudClassPrizeMultiValue.Value =
+                (decimal)_prizeMultiEntry.Entries[calcIndex].AsDynamic().ClassPrizeMultiValue.GetData<int>();
+
+            // Extra Data
+            if (_isEncMusicEnabled)
+            {
+                nudEncMusicIndex.Value =
+                    (decimal)_encMusicEntry.Entries[index].AsDynamic().EncounterMusicIndex.GetData<int>();
+            }
+            if (_isBattleMusicEnabled)
+            {
+                nudBattleMusicIndex.Value =
+                    (decimal)_battleMusicEntry.Entries[index].AsDynamic().BattleMusicIndex.GetData<int>();
+            }
+            if (_isPokeBallEnabled)
+            {
+                nudPokeBallIndex.Value =
+                    (decimal)_pokeBallEntry.Entries[index].AsDynamic().PokeBallIndex.GetData<int>();
+            }
+            if (_isBaseIvEnabled)
+            {
+                nudBaseIvValue.Value =
+                    (decimal)_baseIvEntry.Entries[index].AsDynamic().BaseIvValue.GetData<int>();
+            }
+
+            */
+        }
+
+        private void UpdateClassNameComboBox()
+        {
+            try
+            {
+                cmbClassNameIndex.BeginUpdate();
+                cmbClassNameIndex.Items.Clear();
+
+                foreach (var entry in _className.Entries)
+                {
+                    string className = entry.AsDynamic().ClassNameStr.GetData<string>();
+                    cmbClassNameIndex.Items.Add(className);
+                }
+            }
+            finally
+            {
+                cmbClassNameIndex.EndUpdate();
+            }
+
+            // To reselect
+            if (cmbClassNameIndex.Items.Count > 0)
+            {
+                cmbClassNameIndex.SelectedIndex = _currentClassNameIndex;
+            }
+        }
+
+        private int CalcClassPrizeMultiIndex(int index)
+        {
+            int fallbackIndex = 0;
+            var entries = _prizeMulti.Entries;
+
+            for (int i = 0; i < entries.Count; i++)
+            {
+                int currentClassNameIndex = entries[i].ClassNameIndex.GetData<int>();
+
+                // If exists
+                if (currentClassNameIndex == index)
+                {
+                    return i;
+                }
+
+                // If ID_0xFF
+                if (currentClassNameIndex == 0xFF)
+                {
+                    fallbackIndex = i;
+                }
+            }
+
+            return fallbackIndex;
         }
     }
 }
