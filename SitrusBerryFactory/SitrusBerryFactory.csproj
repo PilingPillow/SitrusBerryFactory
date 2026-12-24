@@ -100,6 +100,7 @@
     <Compile Include="_managers\_formGroup\FormGroupData.cs" />
     <Compile Include="_managers\_formGroup\FormGroupDefinitions.cs" />
     <Compile Include="_managers\_formGroup\FormGroupManager.cs" />
+    <Compile Include="_managers\_history\FieldValueCommand.cs" />
     <Compile Include="_managers\_history\HistoryManager.cs" />
     <Compile Include="_managers\_entry\DefinitionReader.cs" />
     <Compile Include="_managers\_entry\FieldValueHolder.cs" />

@@ -148,7 +148,108 @@ namespace SitrusBerryFactory._forms
 
         private void InitializeEventHandlers()
         {
- 
+            // Class Name
+            _eventBinder.BindCtrl(
+                h => cmbClassNameIndex.SelectedIndexChanged += h,
+                h => cmbClassNameIndex.SelectedIndexChanged -= h,
+                (_, __) =>
+                {
+                    var newIndex = cmbClassNameIndex.SelectedIndex;
+                    LoadDataToUI(newIndex);
+                });
+            _eventBinder.BindCtrl(
+                h => txtClassNameStr.Validated += h,
+                h => txtClassNameStr.Validated -= h,
+                (sender, e) =>
+                {
+                    var ctrl = (TextBox)sender;
+                    var text = ctrl.Text;
+                    var desc = $"[{this.Text}]Class Name(ID:{_currentClassNameIndex:D4})";
+                    _className.Entries[_currentClassNameIndex][nameof(TrainerClassName.ClassNameStr)]
+                        .UpdateData(text, desc);
+                });
+
+            // Prize Multi
+            _eventBinder.BindCtrl(
+                h => nudPrizeMulti.ValueChanged += h,
+                h => nudPrizeMulti.ValueChanged -= h,
+                (sender, e) =>
+                {
+                    var ctrl = (NumericUpDown)sender;
+                    var value = (int)ctrl.Value;
+
+                    // calculate the proper index
+                    var calcIndex = CalcClassPrizeMultiIndex(_currentClassNameIndex);
+
+                    var desc = $"[{this.Text}]Prize Multi(ID:{_currentClassNameIndex:D4})";
+                    _prizeMulti.Entries[calcIndex][nameof(TrainerClassPrizeMulti.ClassPrizeMulti)]
+                        .UpdateData(value, desc);
+                });
+
+            // Extra Data
+            if (_isEncMusicEnabled)
+            {
+                _eventBinder.BindCtrl(
+                    h => nudEncMusic.ValueChanged += h,
+                    h => nudEncMusic.ValueChanged -= h,
+                    (sender, e) =>
+                    {
+                        var ctrl = (NumericUpDown)sender;
+                        var value = (int)ctrl.Value;
+                        var desc = $"[{this.Text}]Encoutner Music(ID:{_currentClassNameIndex:D4})";
+                        _encMusic.Entries[_currentClassNameIndex][nameof(TrainerClassEncMusic.EncMusic)]
+                            .UpdateData(value, desc);
+                    });
+            }
+
+            if (_isBattleMusicEnabled)
+            {
+                _eventBinder.BindCtrl(
+                    h => nudBattleMusic.ValueChanged += h,
+                    h => nudBattleMusic.ValueChanged -= h,
+                    (sender, e) =>
+                    {
+                        var ctrl = (NumericUpDown)sender;
+                        var value = (int)ctrl.Value;
+                        var desc = $"[{this.Text}]Battle Music(ID:{_currentClassNameIndex:D4})";
+                        _battleMusic.Entries[_currentClassNameIndex][nameof(TrainerClassBattleMusic.BattleMusic)]
+                            .UpdateData(value, desc);
+                    });
+            }
+
+            if (_isPokeBallEnabled)
+            {
+                _eventBinder.BindCtrl(
+                    h => nudPokeBall.ValueChanged += h,
+                    h => nudPokeBall.ValueChanged -= h,
+                    (sender, e) =>
+                    {
+                        var ctrl = (NumericUpDown)sender;
+                        var value = (int)ctrl.Value;
+                        var desc = $"[{this.Text}]PokeBall ID(ID:{_currentClassNameIndex:D4})";
+                        _pokeBall.Entries[_currentClassNameIndex][nameof(TrainerClassPokeBall.PokeBall)]
+                            .UpdateData(value, desc);
+                    });
+            }
+
+            if (_isBaseIvEnabled)
+            {
+                _eventBinder.BindCtrl(
+                    h => nudBaseIv.ValueChanged += h,
+                    h => nudBaseIv.ValueChanged -= h,
+                    (sender, e) =>
+                    {
+                        var ctrl = (NumericUpDown)sender;
+                        var value = (int)ctrl.Value;
+                        var desc = $"[{this.Text}]Base IV(ID:{_currentClassNameIndex:D4})";
+                        _baseIv.Entries[_currentClassNameIndex][nameof(TrainerClassBaseIv.BaseIv)]
+                            .UpdateData(value, desc);
+                    });
+            }
+
+            _eventBinder.BindCtrl(
+                h => this.Disposed += h,
+                h => this.Disposed -= h);
         }
 
         public void RefreshUI()
@@ -182,7 +283,7 @@ namespace SitrusBerryFactory._forms
             if (_isBattleMusicEnabled)
             {
                 nudBattleMusic.Value =
-                    (decimal)_battleMusic.Entries[index][nameof(TrainerClassbattleMusic.BattleMusic)].GetData<int>();
+                    (decimal)_battleMusic.Entries[index][nameof(TrainerClassBattleMusic.BattleMusic)].GetData<int>();
             }
             if (_isPokeBallEnabled)
             {

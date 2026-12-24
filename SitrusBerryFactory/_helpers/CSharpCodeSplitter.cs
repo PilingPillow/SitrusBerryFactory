@@ -1,7 +1,4 @@
-﻿using System;
-using SitrusBerryFactory._utilities;
-
-namespace SitrusBerryFactory._helpers
+﻿namespace SitrusBerryFactory._helpers
 {
     public static class CSharpCodeSplitter
     {

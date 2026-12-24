@@ -2,7 +2,7 @@
 
 namespace SitrusBerryFactory.definitions
 {
-    public static class TrainerClassbattleMusic
+    public static class TrainerClassBattleMusic
     {
         public static string BattleMusic = Length.UInt16();
     }

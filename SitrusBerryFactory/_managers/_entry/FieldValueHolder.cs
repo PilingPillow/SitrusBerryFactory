@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using SitrusBerryFactory._helpers;
 using SitrusBerryFactory._managers._history;
 using SitrusBerryFactory._utilities;
@@ -88,6 +89,41 @@ namespace SitrusBerryFactory._managers._entry
             BinaryData = converter != null
                 ? converter(newValue, this)
                 : FieldValueConv.ConvModelToBytes(newValue, this);
+        }
+
+        /// <summary>
+        /// For not variable data.
+        /// </summary>
+        public void UpdateData<T>(
+            T newValue,
+            string desc)
+        {
+            var command = CreateUpdateCommand(newValue, desc);
+
+            if (command != null)
+            {
+                SharedData.History.PushCommand(command);
+            }
+        }
+
+        public ICommand CreateUpdateCommand<T>(
+            T newValue,
+            string desc)
+        {
+            // Store the old data
+            byte[] oldBinary = BinaryData;
+
+            SetData(newValue);
+            byte[] newBinary = BinaryData;
+
+            // Ignores if the same
+            if (oldBinary.SequenceEqual(newBinary)) return null;
+
+            return new FieldValueCommand(
+                this,
+                oldBinary,
+                newBinary,
+                desc);
         }
     }
 
