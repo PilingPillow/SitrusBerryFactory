@@ -35,6 +35,7 @@ namespace SitrusBerryFactory._forms
             this.grpClassData = new System.Windows.Forms.GroupBox();
             this.nudPrizeMulti = new System.Windows.Forms.NumericUpDown();
             this.lblPrizeMulti = new System.Windows.Forms.Label();
+            this.txtClassNameStr = new SitrusBerryFactory._utilities._customCtrls.StrTextBox();
             this.lblClassNameStr = new System.Windows.Forms.Label();
             this.grpExtraData = new System.Windows.Forms.GroupBox();
             this.nudBaseIv = new System.Windows.Forms.NumericUpDown();
@@ -45,7 +46,6 @@ namespace SitrusBerryFactory._forms
             this.lblBattleMusic = new System.Windows.Forms.Label();
             this.nudEncMusic = new System.Windows.Forms.NumericUpDown();
             this.lblEncMusic = new System.Windows.Forms.Label();
-            this.txtClassNameStr = new SitrusBerryFactory._utilities._customCtrls.StrTextBox();
             ((System.ComponentModel.ISupportInitialize)(this.nudClassNameIndex)).BeginInit();
             this.grpClassData.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.nudPrizeMulti)).BeginInit();
@@ -115,6 +115,14 @@ namespace SitrusBerryFactory._forms
             this.lblPrizeMulti.Size = new System.Drawing.Size(69, 15);
             this.lblPrizeMulti.TabIndex = 2;
             this.lblPrizeMulti.Text = "Prize Multi :";
+            // 
+            // txtClassNameStr
+            // 
+            this.txtClassNameStr.Location = new System.Drawing.Point(108, 24);
+            this.txtClassNameStr.Margin = new System.Windows.Forms.Padding(0);
+            this.txtClassNameStr.Name = "txtClassNameStr";
+            this.txtClassNameStr.Size = new System.Drawing.Size(160, 23);
+            this.txtClassNameStr.TabIndex = 1;
             // 
             // lblClassNameStr
             // 
@@ -216,14 +224,6 @@ namespace SitrusBerryFactory._forms
             this.lblEncMusic.Size = new System.Drawing.Size(102, 15);
             this.lblEncMusic.TabIndex = 3;
             this.lblEncMusic.Text = "Encounter Music :";
-            // 
-            // txtClassNameStr
-            // 
-            this.txtClassNameStr.Location = new System.Drawing.Point(108, 24);
-            this.txtClassNameStr.Margin = new System.Windows.Forms.Padding(0);
-            this.txtClassNameStr.Name = "txtClassNameStr";
-            this.txtClassNameStr.Size = new System.Drawing.Size(160, 23);
-            this.txtClassNameStr.TabIndex = 1;
             // 
             // TrainerClass
             // 

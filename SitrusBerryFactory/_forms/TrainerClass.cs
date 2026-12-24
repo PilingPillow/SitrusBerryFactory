@@ -34,8 +34,8 @@ namespace SitrusBerryFactory._forms
             InitializeComponent();
 
             InitializeEntries();
-            // InitializeControls();
-            // InitializeEventHandlers();
+            InitializeControls();
+            InitializeEventHandlers();
 
             RefreshUI();
         }
@@ -154,7 +154,7 @@ namespace SitrusBerryFactory._forms
         public void RefreshUI()
         {
             LoadDataToUI(_currentClassNameIndex);
-            // UpdateClassNameComboBox();
+            UpdateClassNameComboBox();
         }
 
         private void LoadDataToUI(int index)
@@ -166,44 +166,38 @@ namespace SitrusBerryFactory._forms
 
             // Class Name
             txtClassNameStr.Text =
-                _className.Entries[0][nameof(TrainerClassName.ClassNameStr)].GetData<string>();
+                _className.Entries[index][nameof(TrainerClassName.ClassNameStr)].GetData<string>();
 
-
-            /*
-             * 
             // Prize Multi, need to calculate the proper index
             int calcIndex = CalcClassPrizeMultiIndex(index);
-            nudClassPrizeMultiValue.Value =
-                (decimal)_prizeMultiEntry.Entries[calcIndex].AsDynamic().ClassPrizeMultiValue.GetData<int>();
+            nudPrizeMulti.Value =
+                (decimal)_prizeMulti.Entries[calcIndex][nameof(TrainerClassPrizeMulti.ClassPrizeMulti)].GetData<int>();
 
             // Extra Data
             if (_isEncMusicEnabled)
             {
-                nudEncMusicIndex.Value =
-                    (decimal)_encMusicEntry.Entries[index].AsDynamic().EncounterMusicIndex.GetData<int>();
+                nudEncMusic.Value =
+                    (decimal)_encMusic.Entries[index][nameof(TrainerClassEncMusic.EncMusic)].GetData<int>();
             }
             if (_isBattleMusicEnabled)
             {
-                nudBattleMusicIndex.Value =
-                    (decimal)_battleMusicEntry.Entries[index].AsDynamic().BattleMusicIndex.GetData<int>();
+                nudBattleMusic.Value =
+                    (decimal)_battleMusic.Entries[index][nameof(TrainerClassbattleMusic.BattleMusic)].GetData<int>();
             }
             if (_isPokeBallEnabled)
             {
-                nudPokeBallIndex.Value =
-                    (decimal)_pokeBallEntry.Entries[index].AsDynamic().PokeBallIndex.GetData<int>();
+                nudPokeBall.Value =
+                    (decimal)_pokeBall.Entries[index][nameof(TrainerClassPokeBall.PokeBall)].GetData<int>();
             }
             if (_isBaseIvEnabled)
             {
-                nudBaseIvValue.Value =
-                    (decimal)_baseIvEntry.Entries[index].AsDynamic().BaseIvValue.GetData<int>();
+                nudBaseIv.Value =
+                    (decimal)_baseIv.Entries[index][nameof(TrainerClassBaseIv.BaseIv)].GetData<int>();
             }
-
-            */
         }
 
         private void UpdateClassNameComboBox()
         {
-            /*
             try
             {
                 cmbClassNameIndex.BeginUpdate();
@@ -211,7 +205,7 @@ namespace SitrusBerryFactory._forms
 
                 foreach (var entry in _className.Entries)
                 {
-                    string className = entry.AsDynamic().ClassNameStr.GetData<string>();
+                    string className = entry[nameof(TrainerClassName.ClassNameStr)].GetData<string>();
                     cmbClassNameIndex.Items.Add(className);
                 }
             }
@@ -225,7 +219,31 @@ namespace SitrusBerryFactory._forms
             {
                 cmbClassNameIndex.SelectedIndex = _currentClassNameIndex;
             }
-            */
+        }
+
+        private int CalcClassPrizeMultiIndex(int index)
+        {
+            int fallbackIndex = 0;
+            var entries = _prizeMulti.Entries;
+
+            for (int i = 0; i < entries.Count; i++)
+            {
+                int currentClassNameIndex = entries[i][nameof(TrainerClassPrizeMulti.ClassNameIndex)].GetData<int>();
+
+                // If exists
+                if (currentClassNameIndex == index)
+                {
+                    return i;
+                }
+
+                // If ID_0xFF
+                if (currentClassNameIndex == 0xFF)
+                {
+                    fallbackIndex = i;
+                }
+            }
+
+            return fallbackIndex;
         }
     }
 }
