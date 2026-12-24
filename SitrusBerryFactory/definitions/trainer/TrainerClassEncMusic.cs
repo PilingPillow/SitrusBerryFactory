@@ -1,0 +1,9 @@
+﻿using SitrusBerryFactory.settings;
+
+namespace SitrusBerryFactory.definitions
+{
+    public static class TrainerClassEncMusic
+    {
+        public static string EncMusic = Length.UInt16();
+    }
+}

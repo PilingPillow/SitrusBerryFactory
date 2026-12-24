@@ -41,7 +41,7 @@
     {
         public const string Gba = "gba";
         public const string Bmp = "bmp";
-        public const string Def = "def";
+        public const string Cs = "cs";
     }
 
     public static class InvalidConstant

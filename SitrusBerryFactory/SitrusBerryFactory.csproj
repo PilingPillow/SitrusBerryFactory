@@ -46,6 +46,16 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="definitions\DummyFunc.cs" />
+    <Compile Include="definitions\TrainerClassEntries.cs">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Compile>
+    <Compile Include="definitions\trainer\TrainerClassBaseIv.cs" />
+    <Compile Include="definitions\trainer\TrainerClassBattleMusic.cs" />
+    <Compile Include="definitions\trainer\TrainerClassEncMusic.cs" />
+    <Compile Include="definitions\trainer\TrainerClassName.cs" />
+    <Compile Include="definitions\trainer\TrainerClassPokeBall.cs" />
+    <Compile Include="definitions\trainer\TrainerClassPrizeMulti.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="settings\Config.cs">
@@ -122,26 +132,6 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
-  </ItemGroup>
-  <ItemGroup>
-    <Content Include="definitions\trainer\TrainerClassBaseIVEntry.def">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="definitions\trainer\TrainerClassBattleMusicEntry.def">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="definitions\trainer\TrainerClassEncMusicEntry.def">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="definitions\trainer\TrainerClassNameEntry.def">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="definitions\trainer\TrainerClassPokeBallEntry.def">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="definitions\trainer\TrainerClassPrizeMultiEntry.def">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

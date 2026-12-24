@@ -47,7 +47,6 @@ namespace SitrusBerryFactory._managers._entry
         String,
         Pointer,
         Bit,
-        Unknown,
     }
 
     public enum StringAttrArgs

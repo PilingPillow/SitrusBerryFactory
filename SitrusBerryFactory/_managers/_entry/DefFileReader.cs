@@ -53,7 +53,7 @@ namespace SitrusBerryFactory._managers._entry
 
             var foundFiles = Directory.GetFiles(
                 Path.Combine(Application.StartupPath, "definitions"),
-                Path.ChangeExtension(fileName, ExtConstant.Def),
+                Path.ChangeExtension(fileName, ExtConstant.Cs),
                 SearchOption.AllDirectories);
 
             // Read the first matching file
