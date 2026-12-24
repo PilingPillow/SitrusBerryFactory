@@ -8,7 +8,7 @@
             TokenData.Exact(sizeof(byte), exactValues: 0xFF),
             TokenData.Pointer(),
             TokenData.Range(byte.MinValue, byte.MaxValue, sizeof(byte)),
-            TokenData.Wildcard(2)
+            TokenData.Wildcard(2, 4)
         };
     */
 

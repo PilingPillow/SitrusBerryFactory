@@ -18,7 +18,7 @@ namespace SitrusBerryFactory._helpers._match
         public bool IsSigned { get; }
 
         // Values used for matching
-        private HashSet<int> _exactValues;
+        private HashSet<int> _exactValues = null;
 
         public ExactToken(
             int length,
