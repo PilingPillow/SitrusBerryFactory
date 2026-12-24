@@ -52,7 +52,7 @@ namespace SitrusBerryFactory._managers._entry
             List<string[]> splitLines = new List<string[]>();
 
             var foundFiles = Directory.GetFiles(
-                Path.Combine(Application.StartupPath, "Definitions"),
+                Path.Combine(Application.StartupPath, "definitions"),
                 Path.ChangeExtension(fileName, ExtConstant.Def),
                 SearchOption.AllDirectories);
 

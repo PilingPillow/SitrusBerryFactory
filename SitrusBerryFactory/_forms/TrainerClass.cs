@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Windows.Forms;
-using SitrusBerryFactory._helpers;
+using SitrusBerryFactory._helpers._matchHelper;
 using SitrusBerryFactory._managers._formGroup;
 using SitrusBerryFactory._managers._entry;
 using SitrusBerryFactory._utilities;
@@ -86,7 +86,7 @@ namespace SitrusBerryFactory._forms
                 TokenData.Exact(sizeof(byte), exactValues: 0x0),
                 TokenData.Exact(sizeof(byte), exactValues: 0x0)
             };
-            entryCount = PatternMatcher.TryCountByPattern(pattern, tableOffset);
+            entryCount = PatternMatcher.TryCountByPattern(pattern, SharedData.RomData, tableOffset);
             _prizeMulti = new Table("TrainerClassPrizeMultiEntry", tableOffset, entryCount);
         }
 
