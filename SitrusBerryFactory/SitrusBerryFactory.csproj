@@ -70,6 +70,9 @@
     <Compile Include="_helpers\IoHelper.cs" />
     <Compile Include="_helpers\LinkNudToBtns.cs" />
     <Compile Include="_helpers\LinkRbToCtrl.cs" />
+    <Compile Include="_helpers\_match\PatternMatcher.cs" />
+    <Compile Include="_helpers\_match\TokenData.cs" />
+    <Compile Include="_helpers\_match\TokenDefinitions.cs" />
     <Compile Include="_managers\CharmapManager.cs" />
     <Compile Include="_managers\ConfigManager.cs" />
     <Compile Include="_managers\_entry\EntryManager.cs" />
