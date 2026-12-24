@@ -33,7 +33,7 @@ namespace SitrusBerryFactory._managers._entry
         /// <summary>
         /// Parses a file and returns a list of FieldData ( an Entry ).
         /// </summary>
-        private static List<FieldData> ReadFile(string fileName)
+        public static List<FieldData> ReadFile(string fileName)
         {
             var fieldDataList = new List<FieldData>();
 
@@ -54,7 +54,7 @@ namespace SitrusBerryFactory._managers._entry
                 }
 
                 // Right side
-                if (rightSide.TryDivideMethod(out string fieldStr, out string rawArgStr))
+                if (!rightSide.TryDivideMethod(out string fieldStr, out string rawArgStr))
                 {
                     continue;
                 }

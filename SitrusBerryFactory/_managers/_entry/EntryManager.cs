@@ -9,6 +9,7 @@ namespace SitrusBerryFactory._managers._entry
         public int Size { get; }
 
         private readonly Dictionary<string, FieldValueHolder> _fields = new Dictionary<string, FieldValueHolder>();
+        public FieldValueHolder this[string key] => _fields[key];
 
         public Entry(
             int baseOffset,
@@ -37,14 +38,14 @@ namespace SitrusBerryFactory._managers._entry
         public List<Entry> Entries { get; }
 
         public Table(
-            string defFileName,
+            string defName,
             int baseOffset,
             int count)
         {
             Entries = new List<Entry>();
 
             // Analyzes the .def file
-            var fieldDataList = DefinitionReader.Create(defFileName);
+            var fieldDataList = DefinitionReader.ReadFile(defName);
 
             // For each Entry
             for (int i = 0; i < count; i++)

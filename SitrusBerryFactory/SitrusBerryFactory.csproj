@@ -47,12 +47,24 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="definitions\DummyFunc.cs" />
-    <Compile Include="definitions\trainer\TrainerClassBaseIv.cs" />
-    <Compile Include="definitions\trainer\TrainerClassBattleMusic.cs" />
-    <Compile Include="definitions\trainer\TrainerClassEncMusic.cs" />
-    <Compile Include="definitions\trainer\TrainerClassName.cs" />
-    <Compile Include="definitions\trainer\TrainerClassPokeBall.cs" />
-    <Compile Include="definitions\trainer\TrainerClassPrizeMulti.cs" />
+    <Compile Include="definitions\trainer\TrainerClassBaseIv.cs">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Compile>
+    <Compile Include="definitions\trainer\TrainerClassBattleMusic.cs">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Compile>
+    <Compile Include="definitions\trainer\TrainerClassEncMusic.cs">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Compile>
+    <Compile Include="definitions\trainer\TrainerClassName.cs">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Compile>
+    <Compile Include="definitions\trainer\TrainerClassPokeBall.cs">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Compile>
+    <Compile Include="definitions\trainer\TrainerClassPrizeMulti.cs">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="settings\Config.cs">

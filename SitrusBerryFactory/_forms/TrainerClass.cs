@@ -5,6 +5,7 @@ using SitrusBerryFactory._helpers._match;
 using SitrusBerryFactory._managers._formGroup;
 using SitrusBerryFactory._managers._entry;
 using SitrusBerryFactory._utilities;
+using SitrusBerryFactory.definitions;
 using SitrusBerryFactory.settings;
 
 namespace SitrusBerryFactory._forms
@@ -46,7 +47,7 @@ namespace SitrusBerryFactory._forms
             // Create trainer class name table
             var tableOffset = SharedData.Config.GetInt(nameof(Config.TrainerClassNameTableOffset));
             var entryCount = PatternMatcher.TryCountByTerminator(SharedData.RomData, _classNameEntryLength, tableOffset);
-            _className = new Table("TrainerClassNameEntry", tableOffset, entryCount);
+            _className = new Table("TrainerClassName", tableOffset, entryCount);
 
             // Check which additional data features are enabled
             _isEncMusicEnabled = SharedData.Config.GetBool(nameof(Config.EnableTrainerClassEncMusic));
@@ -57,25 +58,25 @@ namespace SitrusBerryFactory._forms
             if (_isEncMusicEnabled)
             {
                 tableOffset = SharedData.Config.GetInt(nameof(Config.TrainerClassEncMusicTableOffset));
-                _encMusic = new Table("TrainerClassEncMusicEntry", tableOffset, entryCount);
+                _encMusic = new Table("TrainerClassEncMusic", tableOffset, entryCount);
             }
 
             if (_isBattleMusicEnabled)
             {
                 tableOffset = SharedData.Config.GetInt(nameof(Config.TrainerClassBattleMusicTableOffset));
-                _battleMusic = new Table("TrainerClassBattleMusicEntry", tableOffset, entryCount);
+                _battleMusic = new Table("TrainerClassBattleMusic", tableOffset, entryCount);
             }
 
             if (_isPokeBallEnabled)
             {
                 tableOffset = SharedData.Config.GetInt(nameof(Config.TrainerClassPokeBallTableOffset));
-                _pokeBall = new Table("TrainerClassPokeBallEntry", tableOffset, entryCount);
+                _pokeBall = new Table("TrainerClassPokeBall", tableOffset, entryCount);
             }
 
             if (_isBaseIvEnabled)
             {
                 tableOffset = SharedData.Config.GetInt(nameof(Config.TrainerClassBaseIVTableOffset));
-                _baseIv = new Table("TrainerClassBaseIvEntry", tableOffset, entryCount);
+                _baseIv = new Table("TrainerClassBaseIv", tableOffset, entryCount);
             }
 
             // Create prize multi table
@@ -88,7 +89,7 @@ namespace SitrusBerryFactory._forms
                 TokenData.Exact(sizeof(byte), exactValues: 0x0)
             };
             entryCount = PatternMatcher.TryCountByPattern(pattern, SharedData.RomData, tableOffset);
-            _prizeMulti = new Table("TrainerClassPrizeMultiEntry", tableOffset, entryCount);
+            _prizeMulti = new Table("TrainerClassPrizeMulti", tableOffset, entryCount);
         }
 
         private void InitializeControls()
@@ -152,7 +153,7 @@ namespace SitrusBerryFactory._forms
 
         public void RefreshUI()
         {
-            // LoadDataToUI(_currentClassNameIndex);
+            LoadDataToUI(_currentClassNameIndex);
             // UpdateClassNameComboBox();
         }
 
@@ -165,7 +166,7 @@ namespace SitrusBerryFactory._forms
 
             // Class Name
             txtClassNameStr.Text =
-                _classNameEntry.Entries[index].AsDynamic().ClassNameStr.GetData<string>();
+                _className.Entries[0][nameof(TrainerClassName.ClassNameStr)].GetData<string>();
 
 
             /*
@@ -202,6 +203,7 @@ namespace SitrusBerryFactory._forms
 
         private void UpdateClassNameComboBox()
         {
+            /*
             try
             {
                 cmbClassNameIndex.BeginUpdate();
@@ -223,31 +225,7 @@ namespace SitrusBerryFactory._forms
             {
                 cmbClassNameIndex.SelectedIndex = _currentClassNameIndex;
             }
-        }
-
-        private int CalcClassPrizeMultiIndex(int index)
-        {
-            int fallbackIndex = 0;
-            var entries = _prizeMulti.Entries;
-
-            for (int i = 0; i < entries.Count; i++)
-            {
-                int currentClassNameIndex = entries[i].ClassNameIndex.GetData<int>();
-
-                // If exists
-                if (currentClassNameIndex == index)
-                {
-                    return i;
-                }
-
-                // If ID_0xFF
-                if (currentClassNameIndex == 0xFF)
-                {
-                    fallbackIndex = i;
-                }
-            }
-
-            return fallbackIndex;
+            */
         }
     }
 }

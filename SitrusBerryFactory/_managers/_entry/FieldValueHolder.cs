@@ -35,20 +35,20 @@ namespace SitrusBerryFactory._managers._entry
             // Create Interps
             Interps = new ValueInterpretations(
                 fieldData.Field.IsSigned(),
-                fieldData.Attrs.ContainsKey(AttrKind.Pointer),
+                fieldData.Attr == AttrKind.Pointer,
                 new Dictionary<string, BitThreshold>());
 
             // Check StringAttr
-            if (fieldData.Attrs.TryGetValue(AttrKind.String, out string[] lengths))
+            if (fieldData.Attr == AttrKind.String)
             {
-                string maxLenthKey = lengths[(int)StringAttrArgs.MaxLengthArg];
+                string maxLenthKey = fieldData.Args[(int)StringAttrArgs.MaxLengthArg];
                 int maxLength = SharedData.Config.GetInt(maxLenthKey);
                 int allowedLength = maxLength; // temporarily
 
                 // Second argument ( AllowedLengthArg ) may be omitted
-                if (lengths.Length == Enum.GetNames(typeof(StringAttrArgs)).Length)
+                if (fieldData.Args.Length == Enum.GetNames(typeof(StringAttrArgs)).Length)
                 {
-                    string AllowedLengthKey = lengths[(int)StringAttrArgs.AllowedLengthArg];
+                    string AllowedLengthKey = fieldData.Args[(int)StringAttrArgs.AllowedLengthArg];
                     allowedLength = SharedData.Config.GetInt(AllowedLengthKey); // overwrite
                 }
 
@@ -60,10 +60,10 @@ namespace SitrusBerryFactory._managers._entry
             }
 
             // Check BitAttr
-            if (fieldData.Attrs.TryGetValue(AttrKind.Bit, out string[] args))
+            if (fieldData.Attr == AttrKind.Bit)
             {
                 int currentPos = 0;
-                foreach (var bitLengthKey in args)
+                foreach (var bitLengthKey in fieldData.Args)
                 {
                     int bitLength = SharedData.Config.GetInt(bitLengthKey);
                     int startBit = Lengths.MaxLength * BinaryConstant.BitsPerByte - currentPos - bitLength;
