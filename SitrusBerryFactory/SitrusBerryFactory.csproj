@@ -47,9 +47,6 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="definitions\DummyFunc.cs" />
-    <Compile Include="definitions\TrainerClassEntries.cs">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Compile>
     <Compile Include="definitions\trainer\TrainerClassBaseIv.cs" />
     <Compile Include="definitions\trainer\TrainerClassBattleMusic.cs" />
     <Compile Include="definitions\trainer\TrainerClassEncMusic.cs" />
@@ -75,6 +72,7 @@
     </Compile>
     <Compile Include="_helpers\BitValueAnalyzer.cs" />
     <Compile Include="_helpers\ConvHelper.cs" />
+    <Compile Include="_helpers\CSharpCodeSplitter.cs" />
     <Compile Include="_helpers\CtrlHelper.cs" />
     <Compile Include="_helpers\DrawExternalBorder.cs" />
     <Compile Include="_helpers\IoHelper.cs" />
@@ -91,7 +89,7 @@
     <Compile Include="_managers\_formGroup\FormGroupDefinitions.cs" />
     <Compile Include="_managers\_formGroup\FormGroupManager.cs" />
     <Compile Include="_managers\_history\HistoryManager.cs" />
-    <Compile Include="_managers\_entry\DefFileReader.cs" />
+    <Compile Include="_managers\_entry\DefinitionReader.cs" />
     <Compile Include="_managers\_entry\FieldValueHolder.cs" />
     <Compile Include="_managers\_entry\FieldDefinitions.cs" />
     <Compile Include="_utilities\Constants.cs" />

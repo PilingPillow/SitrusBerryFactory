@@ -44,7 +44,7 @@ namespace SitrusBerryFactory._managers._entry
             Entries = new List<Entry>();
 
             // Analyzes the .def file
-            var fieldDataList = DefFileReader.Create(defFileName);
+            var fieldDataList = DefinitionReader.Create(defFileName);
 
             // For each Entry
             for (int i = 0; i < count; i++)

@@ -95,41 +95,19 @@ namespace SitrusBerryFactory._managers
         {
             context = null;
 
-            if (string.IsNullOrWhiteSpace(line))
+            if (!line.TryGetNameAndRightSide(out string name, out string rightSide))
             {
                 return false;
             }
-
-            // Whether contain '='
-            int eqIndex = line.IndexOf('=');
-            if (eqIndex < 0)
-            {
-                return false;
-            }
-            var leftSide = line.Substring(0, eqIndex).Trim();
-            var rightSide = line.Substring(eqIndex + 1).RemoveSpace();
-
-            // Split at ' '
-            string[] leftTokens = leftSide.Split(' ');
-            // Get the key name
-            var key = leftTokens[leftTokens.Length - 1];
 
             // Get the kind
-            int openParenIndex = rightSide.IndexOf('(');
-            int closeParenIndex = rightSide.LastIndexOf(')');
-            if (openParenIndex < 0 || closeParenIndex < 0)
+            if (!rightSide.TryDivideMethod(out string method, out string arg))
             {
                 return false;
             }
-            var kindStr = rightSide.Substring(0, openParenIndex);
-            InterpType kind = (InterpType)Enum.Parse(typeof(InterpType), kindStr);
+            InterpType kind = (InterpType)Enum.Parse(typeof(InterpType), method);
 
-            // Get the arg
-            string arg = kind != InterpType.ToDo
-                ? rightSide.Substring(openParenIndex + 1, closeParenIndex - openParenIndex - 1)
-                : string.Empty;
-
-            context = new ConfigContext(key, kind, arg);
+            context = new ConfigContext(name, kind, arg);
             return true;
         }
     }
