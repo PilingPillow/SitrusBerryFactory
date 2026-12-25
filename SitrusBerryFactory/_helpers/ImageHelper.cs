@@ -22,7 +22,6 @@ namespace SitrusBerryFactory._helpers
         private const int LZ77UnitLength = 4;
         private const int LZ77UnitDistance = 12;
 
-        /*
         /// <summary>
         /// Decompress LZ77-compressed data.
         /// </summary>
@@ -56,7 +55,7 @@ namespace SitrusBerryFactory._helpers
                     if (isCompressed)
                     {
                         // Read the two-byte match token (big-endian)
-                        var value = (uint)IoHelper.ReadAsInt(
+                        var value = IoHelper.ReadAsInt(
                             buffer,
                             srcPos,
                             LZ77UnitSize,
@@ -64,9 +63,21 @@ namespace SitrusBerryFactory._helpers
                         srcPos += LZ77UnitSize;
 
                         // Decode the match length and distance
-                        var fields = ConvHelper.BitExtract(value, LZ77UnitField.Length, LZ77UnitField.Distance);
-                        int length = (int)fields[LZ77UnitField.Length] + LZ77MinLength;
-                        int distance = (int)fields[LZ77UnitField.Distance] + 1;
+                        var thresholdLength = new BitThreshold(0, LZ77UnitLength);
+                        var thresholdDistance = new BitThreshold(LZ77UnitLength, LZ77UnitDistance);
+                        var targetByteArray = new byte[] { (byte)value };
+                        int length = BitValueAnalyzer.GetBitValue(
+                            targetByteArray, 
+                            0,
+                            targetByteArray.Length,
+                            thresholdLength)
+                            + LZ77MinLength;
+                        int distance = BitValueAnalyzer.GetBitValue(
+                            targetByteArray,
+                            0,
+                            targetByteArray.Length,
+                            thresholdDistance)
+                            + 1;
 
                         // Copy the matched bytes from the output buffer
                         int copyPos = dstPos - distance;
@@ -86,6 +97,5 @@ namespace SitrusBerryFactory._helpers
 
             return result;
         }
-        */
     }
 }

@@ -58,25 +58,5 @@ namespace SitrusBerryFactory._helpers
                 packed,
                 isLittleEndian: false);
         }
-
-        public static List<(string Name, int Value)> GetBitSequence(Type type)
-        {
-            var result = new List<(string Name, int Value)>();
-            var fields = type.GetFields(BindingFlags.Public);
-
-            foreach (var field in fields)
-            {
-                if (field.FieldType != typeof(int))
-                {
-                    continue;
-                }
-
-                string name = field.Name;
-                int value = (int)field.GetValue(null);
-                result.Add((name, value));
-            }
-
-            return result;
-        }
     }
 }
