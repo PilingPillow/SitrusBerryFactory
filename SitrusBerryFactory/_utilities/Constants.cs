@@ -58,6 +58,28 @@
         public const string ImageExport = "PNG Image (*.png)|*.png|BMP Image (*.bmp)|*.bmp";
     }
 
+    public static class ImageConstant
+    {
+        // Palette
+        public const int PalColorCount = 16;
+        public const int BytesPerColor = 2;
+        public const int ColorChannelMulti = 8;
+        public const int RedShift = 0;
+        public const int GreenShift = 5;
+        public const int BlueShift = 10;
+        public const int RedMask = 0x1F;
+        public const int GreenMask = 0x3E0;
+        public const int BlueMask = 0x7C00;
+
+        // Image
+        public const int Bpp4 = 4;
+        public const int PixelsPerByte = BinaryConstant.BitsPerByte / Bpp4;
+        public const int TileSize = 8;
+        public const int SpriteSize = 64;
+        public const int BytesPerTile = TileSize * TileSize / PixelsPerByte;
+        public const int DefaultScale = 2;
+    }
+
     public static class KvpConstant
     {
         public const int Key = 0;
