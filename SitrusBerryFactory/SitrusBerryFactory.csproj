@@ -108,6 +108,9 @@
     <Compile Include="_utilities\Constants.cs" />
     <Compile Include="_utilities\EventBinder.cs" />
     <Compile Include="_utilities\SharedData.cs" />
+    <Compile Include="_utilities\_customCtrls\HexTextBox.cs">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="_utilities\_customCtrls\StrTextBox.cs">
       <SubType>Component</SubType>
     </Compile>
