@@ -54,24 +54,22 @@ namespace SitrusBerryFactory._managers._entry
                 }
 
                 // Right side
-                if (!rightSide.TryDivideMethod(out string fieldStr, out string rawArgStr))
+                if (!rightSide.TryDivideMethod(out string fieldStr, out string rawArgs))
                 {
                     continue;
                 }
 
                 // Field Kind
-                string[] parts = fieldStr.Split('.');
-                var fieldKind = (FieldKind)Enum.Parse(typeof(FieldKind), parts[parts.Length - 1]);
+                var fieldKind = (FieldKind)Enum.Parse(typeof(FieldKind), fieldStr);
 
                 // Read the attributes
-                var attrKind = AttrKind.None;
+                var attrKind = AttrKind.None; // temporarily
                 string[] attrArgs = null;
-                if (rawArgStr != string.Empty 
-                    && rawArgStr.TryDivideMethod(out string attrStr, out string argsStr)) // There is an attr
+                if (rawArgs != string.Empty 
+                    && rawArgs.TryDivideMethod(out string attrStr, out string argsStr)) // There is an attr
                 {
                     // Attr Kind
-                    parts = attrStr.Split('.');
-                    attrKind = (AttrKind)Enum.Parse(typeof(AttrKind), parts[parts.Length - 1]);
+                    attrKind = (AttrKind)Enum.Parse(typeof(AttrKind), attrStr);
 
                     // Attr Args
                     var trimStr = argsStr.RemoveNameOf();

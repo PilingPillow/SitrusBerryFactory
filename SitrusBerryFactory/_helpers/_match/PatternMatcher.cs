@@ -30,9 +30,9 @@ namespace SitrusBerryFactory._helpers._match
                 }
 
                 // Reject null pointers if not allowed
-                if (!allowNullPointer &&
-                    token.Definition is PointerToken pToken &&
-                    pToken.IsNullPointer)
+                if (!allowNullPointer 
+                    && token.Definition is PointerToken pToken 
+                    && pToken.IsNullPointer)
                 {
                     return false;
                 }

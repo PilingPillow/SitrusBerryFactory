@@ -1,5 +1,13 @@
-﻿namespace SitrusBerryFactory.definitions
+﻿namespace SitrusBerryFactory._utilities
 {
+    public static class Read
+    {
+        public static string Value(int value) => string.Empty;
+        public static string Pointer(int value) => string.Empty;
+        public static string Bool(bool value) => string.Empty;
+        public static string ToDo() => string.Empty;
+    }
+
     public static class Length
     {
         public static string Byte(string attr = null) => string.Empty;

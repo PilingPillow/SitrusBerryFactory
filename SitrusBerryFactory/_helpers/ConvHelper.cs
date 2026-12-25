@@ -32,10 +32,25 @@ namespace SitrusBerryFactory._helpers
         /// Parses the string as a hex. 
         /// Returns <see cref="InvalidConstant.Val"/> if the string is null or whitespace.
         /// </summary>
-        public static int ParseHexToInt(this string str) =>
-            string.IsNullOrWhiteSpace(str)
-                ? InvalidConstant.Val
-                : Convert.ToInt32(str.RemoveSpace(), BinaryConstant.HexBase);
+        public static int ParseHexToInt(this string str)
+        {
+            if (string.IsNullOrWhiteSpace(str))
+            {
+                return InvalidConstant.Val;
+            }
+
+            string trimmed = str.RemoveSpace();
+
+            // Hexadecimal
+            if (trimmed.StartsWith(PrefixConstant.Hex)) // 0x
+            {
+                string hexPart = str.Substring(PrefixConstant.Hex.Length);
+                return Convert.ToInt32(hexPart.ToString(), BinaryConstant.HexBase);
+            }
+
+            // Decimal
+            return Convert.ToInt32(trimmed);
+        }
 
         /// <summary>
         /// Converts the integer to a hex string padded to the number of digits.

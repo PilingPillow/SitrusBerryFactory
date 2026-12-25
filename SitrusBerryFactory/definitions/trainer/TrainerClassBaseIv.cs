@@ -1,4 +1,4 @@
-﻿using SitrusBerryFactory.settings;
+﻿using SitrusBerryFactory._utilities;
 
 namespace SitrusBerryFactory.definitions
 {

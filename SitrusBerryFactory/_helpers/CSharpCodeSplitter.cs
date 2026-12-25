@@ -22,13 +22,8 @@
                 return false;
             }
 
-            // left side
-            var leftSide = line.Substring(0, eqIndex).Trim();
-            // Split at ' '
-            string[] leftTokens = leftSide.Split(' ');
-            // Get the name
-            name = leftTokens[leftTokens.Length - 1];
-
+            // name
+            name = line.Substring(0, eqIndex).Trim().GetLastPart(' ');
             // right side
             rightSide = line.Substring(eqIndex + 1).Trim();
 
@@ -38,10 +33,10 @@
         public static bool TryDivideMethod(
             this string line,
             out string method,
-            out string args) // contain ', '
+            out string rawArgs) // contain ', '
         {
             method = string.Empty;
-            args = string.Empty;
+            rawArgs = string.Empty;
 
             if (string.IsNullOrEmpty(line))
             {
@@ -55,13 +50,13 @@
             {
                 return false;
             }
-            method = line.Substring(0, openParenIndex);
+            method = line.Substring(0, openParenIndex).GetLastPart('.');
 
             // Get the args
             int argsLength = closeParenIndex - openParenIndex - 1;
             if (argsLength > 0)
             {
-                args = line.Substring(openParenIndex + 1, argsLength);
+                rawArgs = line.Substring(openParenIndex + 1, argsLength);
             }
 
             return true;
@@ -82,11 +77,20 @@
             }
 
             string inner = str.Substring(openParenIndex + 1, closeParenIndex - openParenIndex - 1);
+            return inner.GetLastPart('.');
+        }
 
-            int dotIndex = inner.LastIndexOf('.');
-            return dotIndex >= 0 
-                ? inner.Substring(dotIndex + 1) 
-                : inner;
+        private static string GetLastPart(this string str, char sep)
+        {
+            if (string.IsNullOrEmpty(str))
+            {
+                return string.Empty;
+            }
+
+            int index = str.LastIndexOf(sep);
+            return index >= 0 
+                ? str.Substring(index + 1) 
+                : str;
         }
     }
 }
