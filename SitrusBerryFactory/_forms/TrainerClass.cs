@@ -107,7 +107,7 @@ namespace SitrusBerryFactory._forms
             txtClassNameStr.NeedTerminator = true;
 
             // nudPrizeMulti
-            nudPrizeMulti.Maximum = (decimal)byte.MaxValue;
+            nudClassPrizeMulti.Maximum = (decimal)byte.MaxValue;
 
             // Extra data
             grpExtraData.SetControlsEnabled(false);
@@ -122,27 +122,27 @@ namespace SitrusBerryFactory._forms
             grpExtraData.Enabled = true;
             if (_isEncMusicEnabled)
             {
-                lblEncMusic.Enabled = true;
-                nudEncMusic.Enabled = true;
-                nudEncMusic.Maximum = (decimal)ushort.MaxValue;
+                lblClassEncMusic.Enabled = true;
+                nudClassEncMusic.Enabled = true;
+                nudClassEncMusic.Maximum = (decimal)ushort.MaxValue;
             }
             if (_isBattleMusicEnabled)
             {
-                lblBattleMusic.Enabled = true;
-                nudBattleMusic.Enabled = true;
-                nudBattleMusic.Maximum = (decimal)ushort.MaxValue;
+                lblClassBattleMusic.Enabled = true;
+                nudClassBattleMusic.Enabled = true;
+                nudClassBattleMusic.Maximum = (decimal)ushort.MaxValue;
             }
             if (_isPokeBallEnabled)
             {
-                lblPokeBall.Enabled = true;
-                nudPokeBall.Enabled = true;
-                nudPokeBall.Maximum = (decimal)byte.MaxValue;
+                lblClassPokeBall.Enabled = true;
+                nudClassPokeBall.Enabled = true;
+                nudClassPokeBall.Maximum = (decimal)byte.MaxValue;
             }
             if (_isBaseIvEnabled)
             {
-                lblBaseIv.Enabled = true;
-                nudBaseIv.Enabled = true;
-                nudBaseIv.Maximum = (decimal)byte.MaxValue;
+                lblClassBaseIv.Enabled = true;
+                nudClassBaseIv.Enabled = true;
+                nudClassBaseIv.Maximum = (decimal)byte.MaxValue;
             }
         }
 
@@ -171,8 +171,8 @@ namespace SitrusBerryFactory._forms
 
             // Prize Multi
             _eventBinder.BindCtrl(
-                h => nudPrizeMulti.ValueChanged += h,
-                h => nudPrizeMulti.ValueChanged -= h,
+                h => nudClassPrizeMulti.ValueChanged += h,
+                h => nudClassPrizeMulti.ValueChanged -= h,
                 (sender, e) =>
                 {
                     var ctrl = (NumericUpDown)sender;
@@ -190,8 +190,8 @@ namespace SitrusBerryFactory._forms
             if (_isEncMusicEnabled)
             {
                 _eventBinder.BindCtrl(
-                    h => nudEncMusic.ValueChanged += h,
-                    h => nudEncMusic.ValueChanged -= h,
+                    h => nudClassEncMusic.ValueChanged += h,
+                    h => nudClassEncMusic.ValueChanged -= h,
                     (sender, e) =>
                     {
                         var ctrl = (NumericUpDown)sender;
@@ -205,8 +205,8 @@ namespace SitrusBerryFactory._forms
             if (_isBattleMusicEnabled)
             {
                 _eventBinder.BindCtrl(
-                    h => nudBattleMusic.ValueChanged += h,
-                    h => nudBattleMusic.ValueChanged -= h,
+                    h => nudClassBattleMusic.ValueChanged += h,
+                    h => nudClassBattleMusic.ValueChanged -= h,
                     (sender, e) =>
                     {
                         var ctrl = (NumericUpDown)sender;
@@ -220,8 +220,8 @@ namespace SitrusBerryFactory._forms
             if (_isPokeBallEnabled)
             {
                 _eventBinder.BindCtrl(
-                    h => nudPokeBall.ValueChanged += h,
-                    h => nudPokeBall.ValueChanged -= h,
+                    h => nudClassPokeBall.ValueChanged += h,
+                    h => nudClassPokeBall.ValueChanged -= h,
                     (sender, e) =>
                     {
                         var ctrl = (NumericUpDown)sender;
@@ -235,8 +235,8 @@ namespace SitrusBerryFactory._forms
             if (_isBaseIvEnabled)
             {
                 _eventBinder.BindCtrl(
-                    h => nudBaseIv.ValueChanged += h,
-                    h => nudBaseIv.ValueChanged -= h,
+                    h => nudClassBaseIv.ValueChanged += h,
+                    h => nudClassBaseIv.ValueChanged -= h,
                     (sender, e) =>
                     {
                         var ctrl = (NumericUpDown)sender;
@@ -271,28 +271,28 @@ namespace SitrusBerryFactory._forms
 
             // Prize Multi, need to calculate the proper index
             int calcIndex = CalcClassPrizeMultiIndex(index);
-            nudPrizeMulti.Value =
+            nudClassPrizeMulti.Value =
                 (decimal)_prizeMulti.Entries[calcIndex][nameof(TrainerClassPrizeMulti.ClassPrizeMulti)].GetData<int>();
 
             // Extra Data
             if (_isEncMusicEnabled)
             {
-                nudEncMusic.Value =
+                nudClassEncMusic.Value =
                     (decimal)_encMusic.Entries[index][nameof(TrainerClassEncMusic.EncMusic)].GetData<int>();
             }
             if (_isBattleMusicEnabled)
             {
-                nudBattleMusic.Value =
+                nudClassBattleMusic.Value =
                     (decimal)_battleMusic.Entries[index][nameof(TrainerClassBattleMusic.BattleMusic)].GetData<int>();
             }
             if (_isPokeBallEnabled)
             {
-                nudPokeBall.Value =
+                nudClassPokeBall.Value =
                     (decimal)_pokeBall.Entries[index][nameof(TrainerClassPokeBall.PokeBall)].GetData<int>();
             }
             if (_isBaseIvEnabled)
             {
-                nudBaseIv.Value =
+                nudClassBaseIv.Value =
                     (decimal)_baseIv.Entries[index][nameof(TrainerClassBaseIv.BaseIv)].GetData<int>();
             }
         }

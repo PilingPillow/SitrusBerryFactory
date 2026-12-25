@@ -6,6 +6,25 @@ namespace SitrusBerryFactory._helpers
 {
     public static class ConvHelper
     {
+        public static string SubstringFromFirstUpper(this string str)
+        {
+            if (string.IsNullOrEmpty(str))
+            {
+                return str;
+            }
+
+            for (int i = 0; i < str.Length; i++)
+            {
+                if (char.IsUpper(str[i]))
+                {
+                    return str.Substring(i);
+                }
+            }
+
+            // If no uppercase char
+            return string.Empty;
+        }
+
         /// <summary>
         /// Removes all whitespace from the string.
         /// If the result is empty, can return a single space.

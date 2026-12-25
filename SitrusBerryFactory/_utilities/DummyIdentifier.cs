@@ -17,6 +17,7 @@
         public static string UInt32(string attr = null) => string.Empty;
         public static string Int32(string attr = null) => string.Empty;
         public static string Variable(string attr = null) => string.Empty;
+        public static string Range(int value) => string.Empty;
     }
 
     public static class Attr

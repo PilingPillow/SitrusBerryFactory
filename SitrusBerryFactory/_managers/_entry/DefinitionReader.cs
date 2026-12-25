@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Text;
 using System.Windows.Forms;
 using SitrusBerryFactory._helpers;
@@ -72,8 +73,8 @@ namespace SitrusBerryFactory._managers._entry
                     attrKind = (AttrKind)Enum.Parse(typeof(AttrKind), attrStr);
 
                     // Attr Args
-                    var trimStr = argsStr.RemoveNameOf();
-                    attrArgs = trimStr.Split(new[] { ", " }, StringSplitOptions.None);
+                    var argParts = argsStr.Split(new[] { ", " }, StringSplitOptions.None);
+                    attrArgs = argParts.Select(x => x.RemoveNameOf()).ToArray();
                 }
 
                 fieldDataList.Add(new FieldData(key, fieldKind, attrKind, attrArgs));

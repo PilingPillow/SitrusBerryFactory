@@ -33,27 +33,27 @@ namespace SitrusBerryFactory._forms
             this.nudClassNameIndex = new System.Windows.Forms.NumericUpDown();
             this.cmbClassNameIndex = new System.Windows.Forms.ComboBox();
             this.grpClassData = new System.Windows.Forms.GroupBox();
-            this.nudPrizeMulti = new System.Windows.Forms.NumericUpDown();
-            this.lblPrizeMulti = new System.Windows.Forms.Label();
+            this.nudClassPrizeMulti = new System.Windows.Forms.NumericUpDown();
+            this.lblClassPrizeMulti = new System.Windows.Forms.Label();
             this.txtClassNameStr = new SitrusBerryFactory._utilities._customCtrls.StrTextBox();
             this.lblClassNameStr = new System.Windows.Forms.Label();
             this.grpExtraData = new System.Windows.Forms.GroupBox();
-            this.nudBaseIv = new System.Windows.Forms.NumericUpDown();
-            this.lblBaseIv = new System.Windows.Forms.Label();
-            this.nudPokeBall = new System.Windows.Forms.NumericUpDown();
-            this.lblPokeBall = new System.Windows.Forms.Label();
-            this.nudBattleMusic = new System.Windows.Forms.NumericUpDown();
-            this.lblBattleMusic = new System.Windows.Forms.Label();
-            this.nudEncMusic = new System.Windows.Forms.NumericUpDown();
-            this.lblEncMusic = new System.Windows.Forms.Label();
+            this.nudClassBaseIv = new System.Windows.Forms.NumericUpDown();
+            this.lblClassBaseIv = new System.Windows.Forms.Label();
+            this.nudClassPokeBall = new System.Windows.Forms.NumericUpDown();
+            this.lblClassPokeBall = new System.Windows.Forms.Label();
+            this.nudClassBattleMusic = new System.Windows.Forms.NumericUpDown();
+            this.lblClassBattleMusic = new System.Windows.Forms.Label();
+            this.nudClassEncMusic = new System.Windows.Forms.NumericUpDown();
+            this.lblClassEncMusic = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.nudClassNameIndex)).BeginInit();
             this.grpClassData.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.nudPrizeMulti)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.nudClassPrizeMulti)).BeginInit();
             this.grpExtraData.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.nudBaseIv)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.nudPokeBall)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.nudBattleMusic)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.nudEncMusic)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.nudClassBaseIv)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.nudClassPokeBall)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.nudClassBattleMusic)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.nudClassEncMusic)).BeginInit();
             this.SuspendLayout();
             // 
             // lblClassNameIndex
@@ -85,8 +85,8 @@ namespace SitrusBerryFactory._forms
             // 
             // grpClassData
             // 
-            this.grpClassData.Controls.Add(this.nudPrizeMulti);
-            this.grpClassData.Controls.Add(this.lblPrizeMulti);
+            this.grpClassData.Controls.Add(this.nudClassPrizeMulti);
+            this.grpClassData.Controls.Add(this.lblClassPrizeMulti);
             this.grpClassData.Controls.Add(this.txtClassNameStr);
             this.grpClassData.Controls.Add(this.lblClassNameStr);
             this.grpClassData.Location = new System.Drawing.Point(20, 50);
@@ -98,23 +98,23 @@ namespace SitrusBerryFactory._forms
             this.grpClassData.TabStop = false;
             this.grpClassData.Text = "Class Data";
             // 
-            // nudPrizeMulti
+            // nudClassPrizeMulti
             // 
-            this.nudPrizeMulti.Location = new System.Drawing.Point(108, 54);
-            this.nudPrizeMulti.Margin = new System.Windows.Forms.Padding(0);
-            this.nudPrizeMulti.Name = "nudPrizeMulti";
-            this.nudPrizeMulti.Size = new System.Drawing.Size(56, 23);
-            this.nudPrizeMulti.TabIndex = 3;
+            this.nudClassPrizeMulti.Location = new System.Drawing.Point(108, 54);
+            this.nudClassPrizeMulti.Margin = new System.Windows.Forms.Padding(0);
+            this.nudClassPrizeMulti.Name = "nudClassPrizeMulti";
+            this.nudClassPrizeMulti.Size = new System.Drawing.Size(56, 23);
+            this.nudClassPrizeMulti.TabIndex = 3;
             // 
-            // lblPrizeMulti
+            // lblClassPrizeMulti
             // 
-            this.lblPrizeMulti.AutoSize = true;
-            this.lblPrizeMulti.Location = new System.Drawing.Point(20, 58);
-            this.lblPrizeMulti.Margin = new System.Windows.Forms.Padding(0);
-            this.lblPrizeMulti.Name = "lblPrizeMulti";
-            this.lblPrizeMulti.Size = new System.Drawing.Size(69, 15);
-            this.lblPrizeMulti.TabIndex = 2;
-            this.lblPrizeMulti.Text = "Prize Multi :";
+            this.lblClassPrizeMulti.AutoSize = true;
+            this.lblClassPrizeMulti.Location = new System.Drawing.Point(20, 58);
+            this.lblClassPrizeMulti.Margin = new System.Windows.Forms.Padding(0);
+            this.lblClassPrizeMulti.Name = "lblClassPrizeMulti";
+            this.lblClassPrizeMulti.Size = new System.Drawing.Size(69, 15);
+            this.lblClassPrizeMulti.TabIndex = 2;
+            this.lblClassPrizeMulti.Text = "Prize Multi :";
             // 
             // txtClassNameStr
             // 
@@ -136,14 +136,14 @@ namespace SitrusBerryFactory._forms
             // 
             // grpExtraData
             // 
-            this.grpExtraData.Controls.Add(this.nudBaseIv);
-            this.grpExtraData.Controls.Add(this.lblBaseIv);
-            this.grpExtraData.Controls.Add(this.nudPokeBall);
-            this.grpExtraData.Controls.Add(this.lblPokeBall);
-            this.grpExtraData.Controls.Add(this.nudBattleMusic);
-            this.grpExtraData.Controls.Add(this.lblBattleMusic);
-            this.grpExtraData.Controls.Add(this.nudEncMusic);
-            this.grpExtraData.Controls.Add(this.lblEncMusic);
+            this.grpExtraData.Controls.Add(this.nudClassBaseIv);
+            this.grpExtraData.Controls.Add(this.lblClassBaseIv);
+            this.grpExtraData.Controls.Add(this.nudClassPokeBall);
+            this.grpExtraData.Controls.Add(this.lblClassPokeBall);
+            this.grpExtraData.Controls.Add(this.nudClassBattleMusic);
+            this.grpExtraData.Controls.Add(this.lblClassBattleMusic);
+            this.grpExtraData.Controls.Add(this.nudClassEncMusic);
+            this.grpExtraData.Controls.Add(this.lblClassEncMusic);
             this.grpExtraData.Location = new System.Drawing.Point(20, 154);
             this.grpExtraData.Margin = new System.Windows.Forms.Padding(0);
             this.grpExtraData.Name = "grpExtraData";
@@ -153,77 +153,77 @@ namespace SitrusBerryFactory._forms
             this.grpExtraData.TabStop = false;
             this.grpExtraData.Text = "Extra Data";
             // 
-            // nudBaseIv
+            // nudClassBaseIv
             // 
-            this.nudBaseIv.Location = new System.Drawing.Point(140, 114);
-            this.nudBaseIv.Margin = new System.Windows.Forms.Padding(0);
-            this.nudBaseIv.Name = "nudBaseIv";
-            this.nudBaseIv.Size = new System.Drawing.Size(56, 23);
-            this.nudBaseIv.TabIndex = 10;
+            this.nudClassBaseIv.Location = new System.Drawing.Point(140, 114);
+            this.nudClassBaseIv.Margin = new System.Windows.Forms.Padding(0);
+            this.nudClassBaseIv.Name = "nudClassBaseIv";
+            this.nudClassBaseIv.Size = new System.Drawing.Size(56, 23);
+            this.nudClassBaseIv.TabIndex = 10;
             // 
-            // lblBaseIv
+            // lblClassBaseIv
             // 
-            this.lblBaseIv.AutoSize = true;
-            this.lblBaseIv.Location = new System.Drawing.Point(20, 118);
-            this.lblBaseIv.Margin = new System.Windows.Forms.Padding(0);
-            this.lblBaseIv.Name = "lblBaseIv";
-            this.lblBaseIv.Size = new System.Drawing.Size(50, 15);
-            this.lblBaseIv.TabIndex = 9;
-            this.lblBaseIv.Text = "Base IV :";
+            this.lblClassBaseIv.AutoSize = true;
+            this.lblClassBaseIv.Location = new System.Drawing.Point(20, 118);
+            this.lblClassBaseIv.Margin = new System.Windows.Forms.Padding(0);
+            this.lblClassBaseIv.Name = "lblClassBaseIv";
+            this.lblClassBaseIv.Size = new System.Drawing.Size(50, 15);
+            this.lblClassBaseIv.TabIndex = 9;
+            this.lblClassBaseIv.Text = "Base IV :";
             // 
-            // nudPokeBall
+            // nudClassPokeBall
             // 
-            this.nudPokeBall.Location = new System.Drawing.Point(140, 84);
-            this.nudPokeBall.Margin = new System.Windows.Forms.Padding(0);
-            this.nudPokeBall.Name = "nudPokeBall";
-            this.nudPokeBall.Size = new System.Drawing.Size(56, 23);
-            this.nudPokeBall.TabIndex = 8;
+            this.nudClassPokeBall.Location = new System.Drawing.Point(140, 84);
+            this.nudClassPokeBall.Margin = new System.Windows.Forms.Padding(0);
+            this.nudClassPokeBall.Name = "nudClassPokeBall";
+            this.nudClassPokeBall.Size = new System.Drawing.Size(56, 23);
+            this.nudClassPokeBall.TabIndex = 8;
             // 
-            // lblPokeBall
+            // lblClassPokeBall
             // 
-            this.lblPokeBall.AutoSize = true;
-            this.lblPokeBall.Location = new System.Drawing.Point(20, 88);
-            this.lblPokeBall.Margin = new System.Windows.Forms.Padding(0);
-            this.lblPokeBall.Name = "lblPokeBall";
-            this.lblPokeBall.Size = new System.Drawing.Size(75, 15);
-            this.lblPokeBall.TabIndex = 7;
-            this.lblPokeBall.Text = "Poké Ball ID :";
+            this.lblClassPokeBall.AutoSize = true;
+            this.lblClassPokeBall.Location = new System.Drawing.Point(20, 88);
+            this.lblClassPokeBall.Margin = new System.Windows.Forms.Padding(0);
+            this.lblClassPokeBall.Name = "lblClassPokeBall";
+            this.lblClassPokeBall.Size = new System.Drawing.Size(75, 15);
+            this.lblClassPokeBall.TabIndex = 7;
+            this.lblClassPokeBall.Text = "Poké Ball ID :";
             // 
-            // nudBattleMusic
+            // nudClassBattleMusic
             // 
-            this.nudBattleMusic.Location = new System.Drawing.Point(140, 54);
-            this.nudBattleMusic.Margin = new System.Windows.Forms.Padding(0);
-            this.nudBattleMusic.Name = "nudBattleMusic";
-            this.nudBattleMusic.Size = new System.Drawing.Size(72, 23);
-            this.nudBattleMusic.TabIndex = 6;
+            this.nudClassBattleMusic.Location = new System.Drawing.Point(140, 54);
+            this.nudClassBattleMusic.Margin = new System.Windows.Forms.Padding(0);
+            this.nudClassBattleMusic.Name = "nudClassBattleMusic";
+            this.nudClassBattleMusic.Size = new System.Drawing.Size(72, 23);
+            this.nudClassBattleMusic.TabIndex = 6;
             // 
-            // lblBattleMusic
+            // lblClassBattleMusic
             // 
-            this.lblBattleMusic.AutoSize = true;
-            this.lblBattleMusic.Location = new System.Drawing.Point(20, 58);
-            this.lblBattleMusic.Margin = new System.Windows.Forms.Padding(0);
-            this.lblBattleMusic.Name = "lblBattleMusic";
-            this.lblBattleMusic.Size = new System.Drawing.Size(78, 15);
-            this.lblBattleMusic.TabIndex = 5;
-            this.lblBattleMusic.Text = "Battle Music :";
+            this.lblClassBattleMusic.AutoSize = true;
+            this.lblClassBattleMusic.Location = new System.Drawing.Point(20, 58);
+            this.lblClassBattleMusic.Margin = new System.Windows.Forms.Padding(0);
+            this.lblClassBattleMusic.Name = "lblClassBattleMusic";
+            this.lblClassBattleMusic.Size = new System.Drawing.Size(78, 15);
+            this.lblClassBattleMusic.TabIndex = 5;
+            this.lblClassBattleMusic.Text = "Battle Music :";
             // 
-            // nudEncMusic
+            // nudClassEncMusic
             // 
-            this.nudEncMusic.Location = new System.Drawing.Point(140, 24);
-            this.nudEncMusic.Margin = new System.Windows.Forms.Padding(0);
-            this.nudEncMusic.Name = "nudEncMusic";
-            this.nudEncMusic.Size = new System.Drawing.Size(72, 23);
-            this.nudEncMusic.TabIndex = 4;
+            this.nudClassEncMusic.Location = new System.Drawing.Point(140, 24);
+            this.nudClassEncMusic.Margin = new System.Windows.Forms.Padding(0);
+            this.nudClassEncMusic.Name = "nudClassEncMusic";
+            this.nudClassEncMusic.Size = new System.Drawing.Size(72, 23);
+            this.nudClassEncMusic.TabIndex = 4;
             // 
-            // lblEncMusic
+            // lblClassEncMusic
             // 
-            this.lblEncMusic.AutoSize = true;
-            this.lblEncMusic.Location = new System.Drawing.Point(20, 28);
-            this.lblEncMusic.Margin = new System.Windows.Forms.Padding(0);
-            this.lblEncMusic.Name = "lblEncMusic";
-            this.lblEncMusic.Size = new System.Drawing.Size(102, 15);
-            this.lblEncMusic.TabIndex = 3;
-            this.lblEncMusic.Text = "Encounter Music :";
+            this.lblClassEncMusic.AutoSize = true;
+            this.lblClassEncMusic.Location = new System.Drawing.Point(20, 28);
+            this.lblClassEncMusic.Margin = new System.Windows.Forms.Padding(0);
+            this.lblClassEncMusic.Name = "lblClassEncMusic";
+            this.lblClassEncMusic.Size = new System.Drawing.Size(102, 15);
+            this.lblClassEncMusic.TabIndex = 3;
+            this.lblClassEncMusic.Text = "Encounter Music :";
             // 
             // TrainerClass
             // 
@@ -243,13 +243,13 @@ namespace SitrusBerryFactory._forms
             ((System.ComponentModel.ISupportInitialize)(this.nudClassNameIndex)).EndInit();
             this.grpClassData.ResumeLayout(false);
             this.grpClassData.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.nudPrizeMulti)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.nudClassPrizeMulti)).EndInit();
             this.grpExtraData.ResumeLayout(false);
             this.grpExtraData.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.nudBaseIv)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.nudPokeBall)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.nudBattleMusic)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.nudEncMusic)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.nudClassBaseIv)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.nudClassPokeBall)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.nudClassBattleMusic)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.nudClassEncMusic)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -262,17 +262,17 @@ namespace SitrusBerryFactory._forms
         private System.Windows.Forms.ComboBox cmbClassNameIndex;
         private System.Windows.Forms.GroupBox grpClassData;
         private System.Windows.Forms.Label lblClassNameStr;
-        private System.Windows.Forms.NumericUpDown nudPrizeMulti;
-        private System.Windows.Forms.Label lblPrizeMulti;
+        private System.Windows.Forms.NumericUpDown nudClassPrizeMulti;
+        private System.Windows.Forms.Label lblClassPrizeMulti;
         private _utilities._customCtrls.StrTextBox txtClassNameStr;
         private System.Windows.Forms.GroupBox grpExtraData;
-        private System.Windows.Forms.NumericUpDown nudBaseIv;
-        private System.Windows.Forms.Label lblBaseIv;
-        private System.Windows.Forms.NumericUpDown nudPokeBall;
-        private System.Windows.Forms.Label lblPokeBall;
-        private System.Windows.Forms.NumericUpDown nudBattleMusic;
-        private System.Windows.Forms.Label lblBattleMusic;
-        private System.Windows.Forms.NumericUpDown nudEncMusic;
-        private System.Windows.Forms.Label lblEncMusic;
+        private System.Windows.Forms.NumericUpDown nudClassBaseIv;
+        private System.Windows.Forms.Label lblClassBaseIv;
+        private System.Windows.Forms.NumericUpDown nudClassPokeBall;
+        private System.Windows.Forms.Label lblClassPokeBall;
+        private System.Windows.Forms.NumericUpDown nudClassBattleMusic;
+        private System.Windows.Forms.Label lblClassBattleMusic;
+        private System.Windows.Forms.NumericUpDown nudClassEncMusic;
+        private System.Windows.Forms.Label lblClassEncMusic;
     }
 }

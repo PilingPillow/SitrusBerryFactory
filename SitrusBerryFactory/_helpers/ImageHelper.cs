@@ -16,15 +16,11 @@ namespace SitrusBerryFactory._helpers
         private const byte LZ77HeaderIdentifier = 0x10;
         private const int LZ77UnitSize = 2;
         private const int LZ77MinLength = LZ77UnitSize + 1;
-        private const int LZ77MaxLength = LZ77MinLength + ((1 << (int)LZ77UnitField.Length) - 1);
+        private const int LZ77MaxLength = LZ77MinLength + ((1 << LZ77UnitLength) - 1);
         private const int LZ77MinDistance = 2;
-        private const int LZ77MaxDistance = 1 << (int)LZ77UnitField.Distance;
-
-        public enum LZ77UnitField
-        {
-            Length = 4,
-            Distance = 12,
-        }
+        private const int LZ77MaxDistance = 1 << LZ77UnitDistance;
+        private const int LZ77UnitLength = 4;
+        private const int LZ77UnitDistance = 12;
 
         /*
         /// <summary>
