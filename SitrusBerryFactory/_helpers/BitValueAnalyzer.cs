@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Reflection;
-
-namespace SitrusBerryFactory._helpers
+﻿namespace SitrusBerryFactory._helpers
 {
     public sealed class BitThreshold
     {
