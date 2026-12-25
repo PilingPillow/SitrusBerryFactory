@@ -11,7 +11,6 @@ namespace SitrusBerryFactory._managers._entry
         UInt32,
         Int32,
         Variable,
-        Range,
     }
 
     public static class FieldExtensions
