@@ -8,7 +8,7 @@ using SitrusBerryFactory._managers._entry;
 using SitrusBerryFactory._managers._formGroup;
 using SitrusBerryFactory._managers._history;
 using SitrusBerryFactory._utilities;
-using SitrusBerryFactory.definitions;
+using SitrusBerryFactory.definitions.trainer;
 using SitrusBerryFactory.settings;
 
 namespace SitrusBerryFactory._forms
@@ -90,7 +90,34 @@ namespace SitrusBerryFactory._forms
 
         public void RefreshUI()
         {
+            LoadDataToUI(_currentSpriteIndex);
+        }
 
+        private void LoadDataToUI(int index)
+        {
+            _currentSpriteIndex = index;
+
+            // Image
+            txtImageOffset.Text =
+                ConvHelper.ToHexString(_image.Entries[index][nameof(TrainerSpriteImage.SpriteImageOffset)].GetData<int>());
+            // Palette
+            txtPaletteOffset.Text =
+                ConvHelper.ToHexString(_palette.Entries[index][nameof(TrainerSpritePalette.SpritePaletteOffset)].GetData<int>());
+            // Unknown
+            nudUnknown.Value =
+                _unknown.Entries[index][nameof(TrainerSpriteUnknown.SpriteUnknownValue)].GetData<int>();
+
+            // Anim pointer
+            var offset = _animPointer.Entries[index][nameof(TrainerSpriteAnimPointer.SpriteAnimPointerOffset)].GetData<int>();
+            txtAnimPointerOffset.Text = offset.ToHexString();
+            // Anim data
+            txtAnimDataOffset.Text = 
+                IoHelper.TryReadPointer(SharedData.RomData, offset, out int resultOffset)
+                && resultOffset != InvalidConstant.Val
+                    ? resultOffset.ToHexString()
+                    : string.Empty;
+
+            // DisplayTrainerSprite();
         }
     }
 }

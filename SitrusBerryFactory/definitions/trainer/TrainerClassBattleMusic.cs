@@ -1,6 +1,6 @@
 ﻿using SitrusBerryFactory._utilities;
 
-namespace SitrusBerryFactory.definitions
+namespace SitrusBerryFactory.definitions.trainer
 {
     public static class TrainerClassBattleMusic
     {

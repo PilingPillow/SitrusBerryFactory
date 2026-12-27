@@ -1,7 +1,7 @@
 ﻿using SitrusBerryFactory._utilities;
 using SitrusBerryFactory.settings;
 
-namespace SitrusBerryFactory.definitions
+namespace SitrusBerryFactory.definitions.trainer
 {
     public static class TrainerClassName
     {

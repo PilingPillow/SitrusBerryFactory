@@ -5,7 +5,7 @@ using SitrusBerryFactory._helpers._match;
 using SitrusBerryFactory._managers._formGroup;
 using SitrusBerryFactory._managers._entry;
 using SitrusBerryFactory._utilities;
-using SitrusBerryFactory.definitions;
+using SitrusBerryFactory.definitions.trainer;
 using SitrusBerryFactory.settings;
 
 namespace SitrusBerryFactory._forms
