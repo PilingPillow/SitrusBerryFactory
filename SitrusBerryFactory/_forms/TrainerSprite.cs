@@ -18,7 +18,7 @@ namespace SitrusBerryFactory._forms
     {
         private Table _image = null;
         private Table _palette = null;
-        private Table _unk = null;
+        private Table _unknown = null;
         private Table _animPointer = null;
         private EventBinder _eventBinder = new EventBinder();
 
@@ -56,24 +56,31 @@ namespace SitrusBerryFactory._forms
                 pattern,
                 SharedData.RomData,
                 tableOffset);
-            _image = new Table("TrainerSpriteImageEntry", tableOffset, _entryCount);
+            _image = new Table("TrainerSpriteImage", tableOffset, _entryCount);
 
             // Palette table
             tableOffset = SharedData.Config.GetInt(nameof(ConfigKey.TrainerSpritePaletteTableOffset));
-            _palette = new Table("TrainerSpritePaletteEntry", tableOffset, _entryCount);
+            _palette = new Table("TrainerSpritePalette", tableOffset, _entryCount);
 
             // Unknown Value talbe
-            tableOffset = SharedData.Config.GetInt(nameof(ConfigKey.TrainerSpriteUnkTableOffset));
-            _unk = new Table("TrainerSpriteUnkEntry", tableOffset, _entryCount);
+            tableOffset = SharedData.Config.GetInt(nameof(ConfigKey.TrainerSpriteUnknownTableOffset));
+            _unknown = new Table("TrainerSpriteUnknown", tableOffset, _entryCount);
 
             // Anim pointer table
             tableOffset = SharedData.Config.GetInt(nameof(ConfigKey.TrainerSpriteAnimPointerTableOffset));
-            _animPointer = new Table("TrainerSpriteAnimationPointerEntry", tableOffset, _entryCount);
+            _animPointer = new Table("TrainerSpriteAnimPointer", tableOffset, _entryCount);
         }
 
         private void InitializeControls()
         {
+            nudSprite.Maximum = _entryCount - 1;
+            nudUnknown.Maximum = byte.MaxValue;
 
+            txtAnimPointerOffset.ReadOnly = true;
+            txtAnimDataOffset.ReadOnly = true;
+
+            btnImportImage.Tag = SpriteData.Image;
+            btnImportPalette.Tag = SpriteData.Palette;
         }
 
         private void InitializeEventHandlers()

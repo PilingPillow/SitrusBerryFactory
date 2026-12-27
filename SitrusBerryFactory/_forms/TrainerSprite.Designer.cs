@@ -35,21 +35,21 @@ namespace SitrusBerryFactory._forms
             this.nudSprite = new System.Windows.Forms.NumericUpDown();
             this.btnExportSprite = new System.Windows.Forms.Button();
             this.lblImageOffset = new System.Windows.Forms.Label();
-            this.txtImageOffset = new SitrusBerryFactory._utilities._customCtrls.HexTextBox();
-            this.txtPaletteOffset = new SitrusBerryFactory._utilities._customCtrls.HexTextBox();
             this.lblPaletteOffset = new System.Windows.Forms.Label();
-            this.lblUnk = new System.Windows.Forms.Label();
-            this.nudUnk = new System.Windows.Forms.NumericUpDown();
+            this.lblUnknown = new System.Windows.Forms.Label();
+            this.nudUnknown = new System.Windows.Forms.NumericUpDown();
             this.grpAnim = new System.Windows.Forms.GroupBox();
-            this.txtAnimDataOffset = new SitrusBerryFactory._utilities._customCtrls.HexTextBox();
             this.lblAnimDataOffset = new System.Windows.Forms.Label();
-            this.txtAnimPointerOffset = new SitrusBerryFactory._utilities._customCtrls.HexTextBox();
             this.lblAnimPointerOffset = new System.Windows.Forms.Label();
             this.btnImportImage = new System.Windows.Forms.Button();
             this.btnImportPalette = new System.Windows.Forms.Button();
+            this.txtAnimDataOffset = new SitrusBerryFactory._utilities._customCtrls.HexTextBox();
+            this.txtAnimPointerOffset = new SitrusBerryFactory._utilities._customCtrls.HexTextBox();
+            this.txtPaletteOffset = new SitrusBerryFactory._utilities._customCtrls.HexTextBox();
+            this.txtImageOffset = new SitrusBerryFactory._utilities._customCtrls.HexTextBox();
             ((System.ComponentModel.ISupportInitialize)(this.picSprite)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.nudSprite)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.nudUnk)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.nudUnknown)).BeginInit();
             this.grpAnim.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -110,22 +110,6 @@ namespace SitrusBerryFactory._forms
             this.lblImageOffset.TabIndex = 5;
             this.lblImageOffset.Text = "Image Offfset :";
             // 
-            // txtImageOffset
-            // 
-            this.txtImageOffset.Location = new System.Drawing.Point(276, 20);
-            this.txtImageOffset.Margin = new System.Windows.Forms.Padding(0);
-            this.txtImageOffset.Name = "txtImageOffset";
-            this.txtImageOffset.Size = new System.Drawing.Size(80, 23);
-            this.txtImageOffset.TabIndex = 6;
-            // 
-            // txtPaletteOffset
-            // 
-            this.txtPaletteOffset.Location = new System.Drawing.Point(276, 50);
-            this.txtPaletteOffset.Margin = new System.Windows.Forms.Padding(0);
-            this.txtPaletteOffset.Name = "txtPaletteOffset";
-            this.txtPaletteOffset.Size = new System.Drawing.Size(80, 23);
-            this.txtPaletteOffset.TabIndex = 8;
-            // 
             // lblPaletteOffset
             // 
             this.lblPaletteOffset.AutoSize = true;
@@ -136,23 +120,23 @@ namespace SitrusBerryFactory._forms
             this.lblPaletteOffset.TabIndex = 7;
             this.lblPaletteOffset.Text = "Palette Offfset :";
             // 
-            // lblUnk
+            // lblUnknown
             // 
-            this.lblUnk.AutoSize = true;
-            this.lblUnk.Location = new System.Drawing.Point(168, 84);
-            this.lblUnk.Margin = new System.Windows.Forms.Padding(0);
-            this.lblUnk.Name = "lblUnk";
-            this.lblUnk.Size = new System.Drawing.Size(95, 15);
-            this.lblUnk.TabIndex = 9;
-            this.lblUnk.Text = "Unknown Value :";
+            this.lblUnknown.AutoSize = true;
+            this.lblUnknown.Location = new System.Drawing.Point(168, 84);
+            this.lblUnknown.Margin = new System.Windows.Forms.Padding(0);
+            this.lblUnknown.Name = "lblUnknown";
+            this.lblUnknown.Size = new System.Drawing.Size(95, 15);
+            this.lblUnknown.TabIndex = 9;
+            this.lblUnknown.Text = "Unknown Value :";
             // 
-            // nudUnk
+            // nudUnknown
             // 
-            this.nudUnk.Location = new System.Drawing.Point(276, 80);
-            this.nudUnk.Margin = new System.Windows.Forms.Padding(0);
-            this.nudUnk.Name = "nudUnk";
-            this.nudUnk.Size = new System.Drawing.Size(56, 23);
-            this.nudUnk.TabIndex = 10;
+            this.nudUnknown.Location = new System.Drawing.Point(276, 80);
+            this.nudUnknown.Margin = new System.Windows.Forms.Padding(0);
+            this.nudUnknown.Name = "nudUnknown";
+            this.nudUnknown.Size = new System.Drawing.Size(56, 23);
+            this.nudUnknown.TabIndex = 10;
             // 
             // grpAnim
             // 
@@ -169,14 +153,6 @@ namespace SitrusBerryFactory._forms
             this.grpAnim.TabStop = false;
             this.grpAnim.Text = "Animation";
             // 
-            // txtAnimDataOffset
-            // 
-            this.txtAnimDataOffset.Location = new System.Drawing.Point(128, 54);
-            this.txtAnimDataOffset.Margin = new System.Windows.Forms.Padding(0);
-            this.txtAnimDataOffset.Name = "txtAnimDataOffset";
-            this.txtAnimDataOffset.Size = new System.Drawing.Size(80, 23);
-            this.txtAnimDataOffset.TabIndex = 12;
-            // 
             // lblAnimDataOffset
             // 
             this.lblAnimDataOffset.AutoSize = true;
@@ -186,14 +162,6 @@ namespace SitrusBerryFactory._forms
             this.lblAnimDataOffset.Size = new System.Drawing.Size(76, 15);
             this.lblAnimDataOffset.TabIndex = 11;
             this.lblAnimDataOffset.Text = "Data Offfset :";
-            // 
-            // txtAnimPointerOffset
-            // 
-            this.txtAnimPointerOffset.Location = new System.Drawing.Point(128, 24);
-            this.txtAnimPointerOffset.Margin = new System.Windows.Forms.Padding(0);
-            this.txtAnimPointerOffset.Name = "txtAnimPointerOffset";
-            this.txtAnimPointerOffset.Size = new System.Drawing.Size(80, 23);
-            this.txtAnimPointerOffset.TabIndex = 10;
             // 
             // lblAnimPointerOffset
             // 
@@ -225,6 +193,38 @@ namespace SitrusBerryFactory._forms
             this.btnImportPalette.Text = "Import";
             this.btnImportPalette.UseVisualStyleBackColor = true;
             // 
+            // txtAnimDataOffset
+            // 
+            this.txtAnimDataOffset.Location = new System.Drawing.Point(128, 54);
+            this.txtAnimDataOffset.Margin = new System.Windows.Forms.Padding(0);
+            this.txtAnimDataOffset.Name = "txtAnimDataOffset";
+            this.txtAnimDataOffset.Size = new System.Drawing.Size(80, 23);
+            this.txtAnimDataOffset.TabIndex = 12;
+            // 
+            // txtAnimPointerOffset
+            // 
+            this.txtAnimPointerOffset.Location = new System.Drawing.Point(128, 24);
+            this.txtAnimPointerOffset.Margin = new System.Windows.Forms.Padding(0);
+            this.txtAnimPointerOffset.Name = "txtAnimPointerOffset";
+            this.txtAnimPointerOffset.Size = new System.Drawing.Size(80, 23);
+            this.txtAnimPointerOffset.TabIndex = 10;
+            // 
+            // txtPaletteOffset
+            // 
+            this.txtPaletteOffset.Location = new System.Drawing.Point(276, 50);
+            this.txtPaletteOffset.Margin = new System.Windows.Forms.Padding(0);
+            this.txtPaletteOffset.Name = "txtPaletteOffset";
+            this.txtPaletteOffset.Size = new System.Drawing.Size(80, 23);
+            this.txtPaletteOffset.TabIndex = 8;
+            // 
+            // txtImageOffset
+            // 
+            this.txtImageOffset.Location = new System.Drawing.Point(276, 20);
+            this.txtImageOffset.Margin = new System.Windows.Forms.Padding(0);
+            this.txtImageOffset.Name = "txtImageOffset";
+            this.txtImageOffset.Size = new System.Drawing.Size(80, 23);
+            this.txtImageOffset.TabIndex = 6;
+            // 
             // TrainerSprite
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
@@ -233,8 +233,8 @@ namespace SitrusBerryFactory._forms
             this.Controls.Add(this.btnImportPalette);
             this.Controls.Add(this.btnImportImage);
             this.Controls.Add(this.grpAnim);
-            this.Controls.Add(this.nudUnk);
-            this.Controls.Add(this.lblUnk);
+            this.Controls.Add(this.nudUnknown);
+            this.Controls.Add(this.lblUnknown);
             this.Controls.Add(this.txtPaletteOffset);
             this.Controls.Add(this.lblPaletteOffset);
             this.Controls.Add(this.txtImageOffset);
@@ -251,7 +251,7 @@ namespace SitrusBerryFactory._forms
             this.Text = "Trainer Sprite";
             ((System.ComponentModel.ISupportInitialize)(this.picSprite)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.nudSprite)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.nudUnk)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.nudUnknown)).EndInit();
             this.grpAnim.ResumeLayout(false);
             this.grpAnim.PerformLayout();
             this.ResumeLayout(false);
@@ -270,8 +270,8 @@ namespace SitrusBerryFactory._forms
         private _utilities._customCtrls.HexTextBox txtImageOffset;
         private _utilities._customCtrls.HexTextBox txtPaletteOffset;
         private System.Windows.Forms.Label lblPaletteOffset;
-        private System.Windows.Forms.Label lblUnk;
-        private System.Windows.Forms.NumericUpDown nudUnk;
+        private System.Windows.Forms.Label lblUnknown;
+        private System.Windows.Forms.NumericUpDown nudUnknown;
         private System.Windows.Forms.GroupBox grpAnim;
         private _utilities._customCtrls.HexTextBox txtAnimDataOffset;
         private System.Windows.Forms.Label lblAnimDataOffset;

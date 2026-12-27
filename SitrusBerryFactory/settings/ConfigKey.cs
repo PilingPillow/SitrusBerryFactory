@@ -22,7 +22,7 @@ namespace SitrusBerryFactory.settings
         // Trainer sprites
         public static string TrainerSpriteImageTableOffset = Read.Pointer(0x3473C);
         public static string TrainerSpritePaletteTableOffset = Read.Pointer(0x3474C);
-        public static string TrainerSpriteUnkTableOffset = Read.Pointer(0x37E78);
+        public static string TrainerSpriteUnknownTableOffset = Read.Pointer(0x37E78);
         public static string TrainerSpriteAnimPointerTableOffset = Read.Pointer(0x3F8F4);
     }
 }

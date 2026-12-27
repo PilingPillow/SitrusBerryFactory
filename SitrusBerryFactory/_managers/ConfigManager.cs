@@ -58,11 +58,11 @@ namespace SitrusBerryFactory._managers
                 switch (context.Kind)
                 {
                     case InterpType.Value:
-                        int value = ConvHelper.ParseHexToInt(context.Arg);
+                        int value = ParseToNumber(context.Arg);
                         _intCache[context.Key] = value;
                         break;
                     case InterpType.Pointer:
-                        int pointer = ConvHelper.ParseHexToInt(context.Arg);
+                        int pointer = ParseToNumber(context.Arg);
                         if (SharedData.RomData.TryReadPointer(pointer, out int offset))
                         {
                             _intCache[context.Key] = offset;
@@ -75,6 +75,19 @@ namespace SitrusBerryFactory._managers
                     case InterpType.ToDo:
                         break;
                 }
+            }
+
+            // helper
+            int ParseToNumber(string str)
+            {
+                if (str.StartsWith(PrefixConstant.Hex)) // 0x
+                {
+                    string hexPart = str.Substring(PrefixConstant.Hex.Length);
+                    return ConvHelper.ParseHexToInt(hexPart);
+                }
+
+                // Decimal
+                return Convert.ToInt32(str.RemoveSpace());
             }
         }
 
