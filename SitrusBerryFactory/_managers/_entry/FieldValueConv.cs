@@ -22,7 +22,6 @@ namespace SitrusBerryFactory._managers._entry
             int rawFieldValue = binaryData.ReadAsInt(
                 0,
                 maxLength,
-                isLittleEndian: true,
                 isSigned: fieldValue.Interps.IsSigned);
 
             // Pointer
