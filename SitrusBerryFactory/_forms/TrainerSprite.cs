@@ -85,7 +85,22 @@ namespace SitrusBerryFactory._forms
 
         private void InitializeEventHandlers()
         {
+            _eventBinder.BindCustom(
+                () => DrawExternalBorder.AttachExternalBorder(this, picSprite),
+                () => DrawExternalBorder.DetachExternalBorder(this));
+            _eventBinder.BindCustom(
+                () => LinkNudToBtns.AttachBtnsToNud(
+                    nudSprite,
+                    btnSpritePrev,
+                    btnSpriteNext),
+                () => LinkNudToBtns.DetachBtnsToNud(
+                    nudSprite,
+                    btnSpritePrev,
+                    btnSpriteNext));
 
+            _eventBinder.BindCtrl(
+                h => this.Disposed += h,
+                h => this.Disposed -= h);
         }
 
         public void RefreshUI()
@@ -117,7 +132,45 @@ namespace SitrusBerryFactory._forms
                     ? resultOffset.ToHexString()
                     : string.Empty;
 
-            // DisplayTrainerSprite();
+            DisplayTrainerSprite();
+        }
+
+        private void DisplayTrainerSprite()
+        {
+            try
+            {
+                // Get image
+                var imageOffset = txtImageOffset.Text.ParseHexToInt();
+                var imageData = ImageHelper.DecompressLZ77(SharedData.RomData, imageOffset);
+                // Keep as VarData
+                var imageDataLz77 = ImageHelper.CompressLZ77(imageData);
+                _imageData = new VariableDataHolder(SpriteData.Image, imageOffset, imageDataLz77);
+
+                // Get palette
+                var paletteOffset = txtPaletteOffset.Text.ParseHexToInt();
+                var paletteData = ImageHelper.DecompressPalette(SharedData.RomData, paletteOffset);
+                // Keep as VarData
+                var paletteDataLz77 = ImageHelper.CompressPalette(paletteData);
+                _paletteData = new VariableDataHolder(SpriteData.Palette, paletteOffset, paletteDataLz77);
+
+                // Create sprite
+                var sprite = ImageHelper.CreateBitmap(
+                    imageData,
+                    paletteData,
+                    ImageConstant.SpriteSize,
+                    ImageConstant.SpriteSize);
+                // Scale
+                var scaled = ImageHelper.ScaleBitmap(sprite);
+
+                picSprite.Image?.Dispose();
+                picSprite.Image = scaled;
+                picSprite.Refresh();
+            }
+            catch
+            {
+                picSprite.Image?.Dispose();
+                picSprite.Image = null;
+            }
         }
     }
 }
