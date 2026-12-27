@@ -86,5 +86,25 @@ namespace SitrusBerryFactory._helpers
             resultOffset = addr - BinaryConstant.BaseAddr;
             return true;
         }
+
+        /// <summary>
+        /// Writes a byte array to a buffer with 4-byte alignment padding.
+        /// </summary>
+        public static void WriteByteArray(
+            this byte[] buffer,
+            int offset,
+            byte[] value,
+            byte alignPaddingByte = CharConstant.Padding)
+        {
+            int endOffset = offset + value.Length;
+            int paddingCount = -endOffset & (sizeof(int) - 1);
+            Buffer.BlockCopy(value, 0, buffer, offset, value.Length);
+
+            // padding
+            for (int i = 0; i < paddingCount; i++)
+            {
+                buffer[endOffset + i] = alignPaddingByte;
+            }
+        }
     }
 }

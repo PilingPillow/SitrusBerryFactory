@@ -111,6 +111,8 @@
     <Compile Include="_managers\_entry\DefinitionReader.cs" />
     <Compile Include="_managers\_entry\FieldValueHolder.cs" />
     <Compile Include="_managers\_entry\FieldDefinitions.cs" />
+    <Compile Include="_managers\_history\VariableDataCommand.cs" />
+    <Compile Include="_managers\_history\VariableDataHolder.cs" />
     <Compile Include="_utilities\Constants.cs" />
     <Compile Include="_utilities\DummyIdentifier.cs" />
     <Compile Include="_utilities\EventBinder.cs" />
