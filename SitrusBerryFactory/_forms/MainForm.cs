@@ -24,7 +24,7 @@ namespace SitrusBerryFactory._forms
         private bool _isRomLoaded = false;
 
         // Paths
-        private readonly string _configPath = Path.Combine(Application.StartupPath, "settings", "Config.cs");
+        private readonly string _configPath = Path.Combine(Application.StartupPath, "settings", "ConfigKey.cs");
         private readonly string _charmapPath = Path.Combine(Application.StartupPath, "settings", "charmap.tbl");
 
         private enum SaveMode

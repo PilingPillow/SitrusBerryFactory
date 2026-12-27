@@ -8,6 +8,8 @@ using SitrusBerryFactory._managers._entry;
 using SitrusBerryFactory._managers._formGroup;
 using SitrusBerryFactory._managers._history;
 using SitrusBerryFactory._utilities;
+using SitrusBerryFactory.definitions;
+using SitrusBerryFactory.settings;
 
 namespace SitrusBerryFactory._forms
 {
@@ -16,12 +18,16 @@ namespace SitrusBerryFactory._forms
     {
         private Table _image = null;
         private Table _palette = null;
-        private Table _unkVal1 = null;
+        private Table _unk = null;
         private Table _animPointer = null;
         private EventBinder _eventBinder = new EventBinder();
 
         private int _currentSpriteIndex = 0;
         private int _entryCount = 0;
+
+        private enum SpriteData { Image, Palette }
+        private VariableDataHolder _imageData = null;
+        private VariableDataHolder _paletteData = null;
 
         public TrainerSprite()
         {
@@ -36,7 +42,33 @@ namespace SitrusBerryFactory._forms
 
         private void InitializeEntries()
         {
+            // Image table
+            int tableOffset = SharedData.Config.GetInt(nameof(ConfigKey.TrainerSpriteImageTableOffset));
+            // Calculate number of entries
+            var pattern = new List<TokenData>()
+            {
+                TokenData.Pointer(),
+                TokenData.Exact(sizeof(ushort), exactValues: new int[]{ 0x800, 0x1000 }),
+                TokenData.Wildcard(1),
+                TokenData.Exact(sizeof(byte), exactValues: 0x0)
+            };
+            _entryCount = PatternMatcher.TryCountByPattern(
+                pattern,
+                SharedData.RomData,
+                tableOffset);
+            _image = new Table("TrainerSpriteImageEntry", tableOffset, _entryCount);
 
+            // Palette table
+            tableOffset = SharedData.Config.GetInt(nameof(ConfigKey.TrainerSpritePaletteTableOffset));
+            _palette = new Table("TrainerSpritePaletteEntry", tableOffset, _entryCount);
+
+            // Unknown Value talbe
+            tableOffset = SharedData.Config.GetInt(nameof(ConfigKey.TrainerSpriteUnkTableOffset));
+            _unk = new Table("TrainerSpriteUnkEntry", tableOffset, _entryCount);
+
+            // Anim pointer table
+            tableOffset = SharedData.Config.GetInt(nameof(ConfigKey.TrainerSpriteAnimPointerTableOffset));
+            _animPointer = new Table("TrainerSpriteAnimationPointerEntry", tableOffset, _entryCount);
         }
 
         private void InitializeControls()

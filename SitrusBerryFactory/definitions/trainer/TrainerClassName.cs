@@ -5,6 +5,6 @@ namespace SitrusBerryFactory.definitions
 {
     public static class TrainerClassName
     {
-        public static string ClassNameStr = Length.Variable(Attr.String(nameof(Config.TrainerClassNameEntryLength)));
+        public static string ClassNameStr = Length.Variable(Attr.String(nameof(ConfigKey.TrainerClassNameEntryLength)));
     }
 }

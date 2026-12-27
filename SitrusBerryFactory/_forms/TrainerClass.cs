@@ -42,45 +42,45 @@ namespace SitrusBerryFactory._forms
 
         private void InitializeEntries()
         {
-            _classNameEntryLength = SharedData.Config.GetInt(nameof(Config.TrainerClassNameEntryLength));
+            _classNameEntryLength = SharedData.Config.GetInt(nameof(ConfigKey.TrainerClassNameEntryLength));
 
             // Create trainer class name table
-            var tableOffset = SharedData.Config.GetInt(nameof(Config.TrainerClassNameTableOffset));
+            var tableOffset = SharedData.Config.GetInt(nameof(ConfigKey.TrainerClassNameTableOffset));
             var entryCount = PatternMatcher.TryCountByTerminator(SharedData.RomData, _classNameEntryLength, tableOffset);
             _className = new Table("TrainerClassName", tableOffset, entryCount);
 
             // Check which additional data features are enabled
-            _isEncMusicEnabled = SharedData.Config.GetBool(nameof(Config.EnableTrainerClassEncMusic));
-            _isBattleMusicEnabled = SharedData.Config.GetBool(nameof(Config.EnableTrainerClassBattleMusic));
-            _isPokeBallEnabled = SharedData.Config.GetBool(nameof(Config.EnableTrainerClassPokeBall));
-            _isBaseIvEnabled = SharedData.Config.GetBool(nameof(Config.EnableTrainerClassBaseIV));
+            _isEncMusicEnabled = SharedData.Config.GetBool(nameof(ConfigKey.EnableTrainerClassEncMusic));
+            _isBattleMusicEnabled = SharedData.Config.GetBool(nameof(ConfigKey.EnableTrainerClassBattleMusic));
+            _isPokeBallEnabled = SharedData.Config.GetBool(nameof(ConfigKey.EnableTrainerClassPokeBall));
+            _isBaseIvEnabled = SharedData.Config.GetBool(nameof(ConfigKey.EnableTrainerClassBaseIV));
 
             if (_isEncMusicEnabled)
             {
-                tableOffset = SharedData.Config.GetInt(nameof(Config.TrainerClassEncMusicTableOffset));
+                tableOffset = SharedData.Config.GetInt(nameof(ConfigKey.TrainerClassEncMusicTableOffset));
                 _encMusic = new Table("TrainerClassEncMusic", tableOffset, entryCount);
             }
 
             if (_isBattleMusicEnabled)
             {
-                tableOffset = SharedData.Config.GetInt(nameof(Config.TrainerClassBattleMusicTableOffset));
+                tableOffset = SharedData.Config.GetInt(nameof(ConfigKey.TrainerClassBattleMusicTableOffset));
                 _battleMusic = new Table("TrainerClassBattleMusic", tableOffset, entryCount);
             }
 
             if (_isPokeBallEnabled)
             {
-                tableOffset = SharedData.Config.GetInt(nameof(Config.TrainerClassPokeBallTableOffset));
+                tableOffset = SharedData.Config.GetInt(nameof(ConfigKey.TrainerClassPokeBallTableOffset));
                 _pokeBall = new Table("TrainerClassPokeBall", tableOffset, entryCount);
             }
 
             if (_isBaseIvEnabled)
             {
-                tableOffset = SharedData.Config.GetInt(nameof(Config.TrainerClassBaseIVTableOffset));
+                tableOffset = SharedData.Config.GetInt(nameof(ConfigKey.TrainerClassBaseIVTableOffset));
                 _baseIv = new Table("TrainerClassBaseIv", tableOffset, entryCount);
             }
 
             // Create prize multi table
-            tableOffset = SharedData.Config.GetInt(nameof(Config.TrainerClassPrizeMultiTableOffset));
+            tableOffset = SharedData.Config.GetInt(nameof(ConfigKey.TrainerClassPrizeMultiTableOffset));
             // Calculate the number of entries
             var pattern = new List<TokenData>()
             {

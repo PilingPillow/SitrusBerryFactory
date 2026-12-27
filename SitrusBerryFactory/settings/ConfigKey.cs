@@ -2,7 +2,7 @@
 
 namespace SitrusBerryFactory.settings
 {
-    public static class Config
+    public static class ConfigKey
     {
         // Trainer class names
         public static string TrainerClassNameTableOffset = Read.Pointer(0xD80A0);
@@ -22,6 +22,7 @@ namespace SitrusBerryFactory.settings
         // Trainer sprites
         public static string TrainerSpriteImageTableOffset = Read.Pointer(0x3473C);
         public static string TrainerSpritePaletteTableOffset = Read.Pointer(0x3474C);
-        public static string TrainerSpriteYPosTableOffset = Read.Pointer(0x37E78);
+        public static string TrainerSpriteUnkTableOffset = Read.Pointer(0x37E78);
+        public static string TrainerSpriteAnimPointerTableOffset = Read.Pointer(0x3F8F4);
     }
 }
