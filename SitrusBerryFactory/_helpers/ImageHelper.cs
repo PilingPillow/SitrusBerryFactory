@@ -62,12 +62,12 @@ namespace SitrusBerryFactory._helpers
                         int length = buffer.GetBitValue(
                             srcPos,
                             LZ77UnitSize,
-                            new BitThreshold(0, LZ77UnitLength))
+                            new BitThreshold(LZ77UnitDistance, LZ77UnitLength))
                             + LZ77MinLength;
                         int distance = buffer.GetBitValue(
                             srcPos,
                             LZ77UnitSize,
-                            new BitThreshold(LZ77UnitLength, LZ77UnitDistance))
+                            new BitThreshold(0, LZ77UnitDistance))
                             + 1;
                         srcPos += LZ77UnitSize;
 
@@ -141,12 +141,12 @@ namespace SitrusBerryFactory._helpers
                         tempBuffer.SetBitValue(
                             0,
                             LZ77UnitSize,
-                            new BitThreshold(0, LZ77UnitLength),
+                            new BitThreshold(LZ77UnitDistance, LZ77UnitLength),
                             lengthValue);
                         tempBuffer.SetBitValue(
                             0,
                             LZ77UnitSize,
-                            new BitThreshold(LZ77UnitLength, LZ77UnitDistance),
+                            new BitThreshold(0, LZ77UnitDistance),
                             distanceValue);
                         result.AddRange(tempBuffer);
 
