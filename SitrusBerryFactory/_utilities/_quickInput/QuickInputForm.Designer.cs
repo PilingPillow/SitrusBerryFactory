@@ -35,9 +35,9 @@ namespace SitrusBerryFactory._utilities._quickInput
             this.lblCount = new System.Windows.Forms.Label();
             this.cmbType = new System.Windows.Forms.ComboBox();
             this.nudCount = new System.Windows.Forms.NumericUpDown();
-            this.txtFile = new System.Windows.Forms.TextBox();
+            this.txtFilePath = new System.Windows.Forms.TextBox();
             this.txtOffset = new SitrusBerryFactory._utilities._customCtrls.HexTextBox();
-            this.btnFile = new System.Windows.Forms.Button();
+            this.btnFileSelect = new System.Windows.Forms.Button();
             this.btnApply = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.nudCount)).BeginInit();
             this.SuspendLayout();
@@ -100,13 +100,13 @@ namespace SitrusBerryFactory._utilities._quickInput
             this.nudCount.Size = new System.Drawing.Size(72, 23);
             this.nudCount.TabIndex = 6;
             // 
-            // txtFile
+            // txtFilePath
             // 
-            this.txtFile.Location = new System.Drawing.Point(80, 106);
-            this.txtFile.Margin = new System.Windows.Forms.Padding(0);
-            this.txtFile.Name = "txtFile";
-            this.txtFile.Size = new System.Drawing.Size(176, 23);
-            this.txtFile.TabIndex = 7;
+            this.txtFilePath.Location = new System.Drawing.Point(80, 106);
+            this.txtFilePath.Margin = new System.Windows.Forms.Padding(0);
+            this.txtFilePath.Name = "txtFilePath";
+            this.txtFilePath.Size = new System.Drawing.Size(176, 23);
+            this.txtFilePath.TabIndex = 7;
             // 
             // txtOffset
             // 
@@ -116,15 +116,15 @@ namespace SitrusBerryFactory._utilities._quickInput
             this.txtOffset.Size = new System.Drawing.Size(96, 23);
             this.txtOffset.TabIndex = 4;
             // 
-            // btnFile
+            // btnFileSelect
             // 
-            this.btnFile.Location = new System.Drawing.Point(268, 106);
-            this.btnFile.Margin = new System.Windows.Forms.Padding(0);
-            this.btnFile.Name = "btnFile";
-            this.btnFile.Size = new System.Drawing.Size(80, 23);
-            this.btnFile.TabIndex = 8;
-            this.btnFile.Text = "Select";
-            this.btnFile.UseVisualStyleBackColor = true;
+            this.btnFileSelect.Location = new System.Drawing.Point(268, 106);
+            this.btnFileSelect.Margin = new System.Windows.Forms.Padding(0);
+            this.btnFileSelect.Name = "btnFileSelect";
+            this.btnFileSelect.Size = new System.Drawing.Size(80, 23);
+            this.btnFileSelect.TabIndex = 8;
+            this.btnFileSelect.Text = "Select";
+            this.btnFileSelect.UseVisualStyleBackColor = true;
             // 
             // btnApply
             // 
@@ -133,17 +133,17 @@ namespace SitrusBerryFactory._utilities._quickInput
             this.btnApply.Name = "btnApply";
             this.btnApply.Size = new System.Drawing.Size(328, 31);
             this.btnApply.TabIndex = 9;
-            this.btnApply.Text = "Select";
+            this.btnApply.Text = "Apply";
             this.btnApply.UseVisualStyleBackColor = true;
             // 
-            // QuickInput
+            // QuickInputForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(370, 183);
             this.Controls.Add(this.btnApply);
-            this.Controls.Add(this.btnFile);
-            this.Controls.Add(this.txtFile);
+            this.Controls.Add(this.btnFileSelect);
+            this.Controls.Add(this.txtFilePath);
             this.Controls.Add(this.nudCount);
             this.Controls.Add(this.cmbType);
             this.Controls.Add(this.txtOffset);
@@ -154,7 +154,7 @@ namespace SitrusBerryFactory._utilities._quickInput
             this.Font = new System.Drawing.Font("Yu Gothic UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedToolWindow;
             this.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
-            this.Name = "QuickInput";
+            this.Name = "QuickInputForm";
             this.Text = "Input";
             ((System.ComponentModel.ISupportInitialize)(this.nudCount)).EndInit();
             this.ResumeLayout(false);
@@ -171,8 +171,8 @@ namespace SitrusBerryFactory._utilities._quickInput
         private _customCtrls.HexTextBox txtOffset;
         private System.Windows.Forms.ComboBox cmbType;
         private System.Windows.Forms.NumericUpDown nudCount;
-        private System.Windows.Forms.TextBox txtFile;
-        private System.Windows.Forms.Button btnFile;
+        private System.Windows.Forms.TextBox txtFilePath;
+        private System.Windows.Forms.Button btnFileSelect;
         private System.Windows.Forms.Button btnApply;
     }
 }

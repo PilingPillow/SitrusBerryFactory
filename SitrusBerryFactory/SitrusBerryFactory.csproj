@@ -136,6 +136,8 @@
     <Compile Include="_utilities\_customCtrls\StrTextBox.cs">
       <SubType>Component</SubType>
     </Compile>
+    <Compile Include="_utilities\_quickInput\QuickInputBuilder.cs" />
+    <Compile Include="_utilities\_quickInput\QuickInputDefinitions.cs" />
     <Compile Include="_utilities\_quickInput\QuickInputForm.cs">
       <SubType>Form</SubType>
     </Compile>
