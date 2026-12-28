@@ -30,7 +30,10 @@ namespace SitrusBerryFactory._utilities._customCtrls
             set
             {
                 // Ensure the value is at least 1
-                if (value < 1) value = 1;
+                if (value < 1)
+                {
+                    value = 1;
+                }
 
                 _allowedLength = value;
                 ValidateTextLength();

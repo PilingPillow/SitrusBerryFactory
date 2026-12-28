@@ -34,7 +34,7 @@ namespace SitrusBerryFactory._managers._history
                 binaryData);
         }
 
-        public void Update(
+        public ICommand Update(
             int newOffset,
             byte[] newBinaryData,
             string desc)
@@ -46,7 +46,7 @@ namespace SitrusBerryFactory._managers._history
             if (oldOffset == newOffset
                 && oldBinaryData.SequenceEqual(newBinaryData))
             {
-                return;
+                return null;
             }
 
             // Back up
@@ -61,7 +61,7 @@ namespace SitrusBerryFactory._managers._history
             Write(newOffset, newBinaryData);
             Set(newOffset, newBinaryData);
 
-            var command = new VariableDataCommand(
+            return new VariableDataCommand(
                 this,
                 oldOffset,
                 oldBinaryData,
@@ -69,11 +69,6 @@ namespace SitrusBerryFactory._managers._history
                 newBinaryData,
                 oldTargetData,
                 desc);
-
-            if (command != null)
-            {
-                SharedData.History.PushCommand(command);
-            }
         }
     }
 }

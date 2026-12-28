@@ -22,7 +22,10 @@ namespace SitrusBerryFactory._utilities._customCtrls
             set
             {
                 // Prevent invalid values
-                if (value < 1) value = 1;
+                if (value < 1)
+                {
+                    value = 1;
+                }
                 _digits = value;
             }
         }
@@ -35,7 +38,10 @@ namespace SitrusBerryFactory._utilities._customCtrls
             base.OnKeyPress(e);
 
             // Allow control characters
-            if (char.IsControl(e.KeyChar)) return;
+            if (char.IsControl(e.KeyChar))
+            {
+                return;
+            }
 
             // Validate the input character
             if (!Uri.IsHexDigit(e.KeyChar))

@@ -22,12 +22,27 @@ namespace SitrusBerryFactory._utilities._quickInput
 
         private void InitializeControls()
         {
-            txtOffset.Enabled = _config.HasOffset;
-            txtOffset.Text = _config.DefaultOffset.Value.ToHexString();
+            txtFilePath.ReadOnly = true;
 
-            cmbType.Enabled = _config.HasCombo;
+            // disable all
+            CtrlHelper.SetControlsEnabled(
+                this, 
+                enabled: false,
+                includeSelf: false,
+                excludeNames: new[] { "btnApply" });
+
+            if (_config.HasOffset)
+            {
+                lblOffset.Enabled = true;
+                txtOffset.Enabled = true;
+                txtOffset.Text = _config.DefaultOffset.Value.ToHexString();
+            }
+
             if (_config.HasCombo)
             {
+                lblType.Enabled = true;
+                cmbType.Enabled = true;
+
                 cmbType.BeginUpdate();
                 cmbType.Items.Clear();
                 cmbType.Items.AddRange(_config.CmbItems);
@@ -35,13 +50,21 @@ namespace SitrusBerryFactory._utilities._quickInput
                 cmbType.SelectedIndex = 0;
             }
 
-            nudCount.Enabled = _config.HasNumeric;
-            nudCount.Minimum = _config.NudMin.Value;
-            nudCount.Maximum = _config.NudMax.Value;
-            nudCount.Value = _config.NudMin.Value; // Set to min
+            if (_config.HasNumeric)
+            {
+                lblCount.Enabled = true;
+                nudCount.Enabled = true;
+                nudCount.Minimum = _config.NudMin.Value;
+                nudCount.Maximum = _config.NudMax.Value;
+                nudCount.Value = _config.NudMin.Value;
+            }
 
-            txtFilePath.Enabled = _config.HasFile;
-            btnFileSelect.Enabled = _config.HasFile;
+            if (_config.HasFile)
+            {
+                lblFile.Enabled = true;
+                txtFilePath.Enabled = true;
+                btnFileSelect.Enabled = true;
+            }
         }
 
         private void InitializeEventHandlers()

@@ -8,6 +8,7 @@ using SitrusBerryFactory._managers._entry;
 using SitrusBerryFactory._managers._formGroup;
 using SitrusBerryFactory._managers._history;
 using SitrusBerryFactory._utilities;
+using SitrusBerryFactory._utilities._quickInput;
 using SitrusBerryFactory.definitions.trainer;
 using SitrusBerryFactory.settings;
 
@@ -25,7 +26,7 @@ namespace SitrusBerryFactory._forms
         private int _currentSpriteIndex = 0;
         private int _entryCount = 0;
 
-        private enum SpriteData { Image, Palette }
+        private enum Sprite { Image, Palette }
         private VariableDataHolder _imageData = null;
         private VariableDataHolder _paletteData = null;
 
@@ -79,8 +80,8 @@ namespace SitrusBerryFactory._forms
             txtAnimPointerOffset.ReadOnly = true;
             txtAnimDataOffset.ReadOnly = true;
 
-            btnImportImage.Tag = SpriteData.Image;
-            btnImportPalette.Tag = SpriteData.Palette;
+            btnImportImage.Tag = Sprite.Image;
+            btnImportPalette.Tag = Sprite.Palette;
         }
 
         private void InitializeEventHandlers()
@@ -97,6 +98,95 @@ namespace SitrusBerryFactory._forms
                     nudSprite,
                     btnSpritePrev,
                     btnSpriteNext));
+
+            // Image offset
+            _eventBinder.BindCtrl(
+                h => txtImageOffset.Validated += h,
+                h => txtImageOffset.Validated -= h,
+                (sender, e) =>
+                {
+                    var ctrl = (TextBox)sender;
+                    var text = ctrl.Text;
+
+                    var desc = $"[{this.Text}] Image Offset (ID:{_currentSpriteIndex:D4})";
+                    _image.Entries[_currentSpriteIndex][nameof(TrainerSpriteImage.SpriteImageOffset)]
+                        .UpdateData(text.ParseHexToInt(), desc);
+                });
+            // Palette offset
+            _eventBinder.BindCtrl(
+                h => txtPaletteOffset.Validated += h,
+                h => txtPaletteOffset.Validated -= h,
+                (sender, e) =>
+                {
+                    var ctrl = (TextBox)sender;
+                    var text = ctrl.Text;
+
+                    var desc = $"[{this.Text}] Palette Offset (ID:{_currentSpriteIndex:D4})";
+                    _palette.Entries[_currentSpriteIndex][nameof(TrainerSpritePalette.SpritePaletteOffset)]
+                        .UpdateData(text.ParseHexToInt(), desc);
+                });
+            // Unknown
+            _eventBinder.BindCtrl(
+                h => nudUnknown.ValueChanged += h,
+                h => nudUnknown.ValueChanged -= h,
+                (sender, e) =>
+                {
+                    var ctrl = (NumericUpDown)sender;
+                    var value = ctrl.Value;
+
+                    var desc = $"[{this.Text}] Unknown Value (ID:{_currentSpriteIndex:D4})";
+                    _unknown.Entries[_currentSpriteIndex][nameof(TrainerSpriteUnknown.SpriteUnknownValue)]
+                        .UpdateData(value, desc);
+                });
+
+            // Sprite index
+            _eventBinder.BindCtrl(
+                h => nudSprite.ValueChanged += h,
+                h => nudSprite.ValueChanged -= h,
+                (_, __) =>
+                {
+                    var newIndex = (int)nudSprite.Value;
+                    LoadDataToUI(newIndex);
+                });
+
+            // Export
+            _eventBinder.BindCtrl(
+                h => btnExportSprite.Click += h,
+                h => btnExportSprite.Click -= h,
+                (_, __) =>
+                {
+                    if (picSprite.Image == null)
+                    {
+                        return;
+                    }
+
+                    using (var sfd = new SaveFileDialog())
+                    {
+                        sfd.Filter = FilterConstant.ImageExport;
+                        sfd.FileName = $"trainer_sprite_{_currentSpriteIndex:D4}";
+
+                        if (sfd.ShowDialog() == DialogResult.OK)
+                        {
+                            var imageData = ImageHelper.DecompressLZ77(_imageData.BinaryData);
+                            var paletteData = ImageHelper.DecompressPalette(_paletteData.BinaryData);
+                            var sprite = ImageHelper.CreateBitmap(
+                                imageData,
+                                paletteData,
+                                ImageConstant.SpriteSize,
+                                ImageConstant.SpriteSize);
+                            ImageHelper.ExportIndexedImage(sprite, sfd.FileName);
+                        }
+                    }
+                });
+            // Import
+            _eventBinder.BindCtrl(
+                h => btnImportImage.Click += h,
+                h => btnImportImage.Click -= h,
+                SpriteImport_Click);
+            _eventBinder.BindCtrl(
+                h => btnImportPalette.Click += h,
+                h => btnImportPalette.Click -= h,
+                SpriteImport_Click);
 
             _eventBinder.BindCtrl(
                 h => this.Disposed += h,
@@ -144,14 +234,14 @@ namespace SitrusBerryFactory._forms
                 var imageData = ImageHelper.DecompressLZ77(SharedData.RomData, imageOffset);
                 // Keep as VarData
                 var imageDataLz77 = ImageHelper.CompressLZ77(imageData);
-                _imageData = new VariableDataHolder(SpriteData.Image, imageOffset, imageDataLz77);
+                _imageData = new VariableDataHolder(Sprite.Image, imageOffset, imageDataLz77);
 
                 // Get palette
                 var paletteOffset = txtPaletteOffset.Text.ParseHexToInt();
                 var paletteData = ImageHelper.DecompressPalette(SharedData.RomData, paletteOffset);
                 // Keep as VarData
                 var paletteDataLz77 = ImageHelper.CompressPalette(paletteData);
-                _paletteData = new VariableDataHolder(SpriteData.Palette, paletteOffset, paletteDataLz77);
+                _paletteData = new VariableDataHolder(Sprite.Palette, paletteOffset, paletteDataLz77);
 
                 // Create sprite
                 var sprite = ImageHelper.CreateBitmap(
@@ -170,6 +260,64 @@ namespace SitrusBerryFactory._forms
             {
                 picSprite.Image?.Dispose();
                 picSprite.Image = null;
+            }
+        }
+
+        private void SpriteImport_Click(object sender, EventArgs e)
+        {
+            var importKind = (Sprite)((Button)sender).Tag;
+            var inputResult = new QuickInputBuilder()
+                .WithOffset(0x0)
+                .WithFile(FilterConstant.ImageImport)
+                .ShowDialog();
+            if (inputResult == null)
+            {
+                return;
+            }
+
+            int newOffset = inputResult.Offset;
+            string filePath = inputResult.Path;
+
+            using (Bitmap bmp = new Bitmap(filePath))
+            {
+                // Get a byte array
+                if (!ImageHelper.ExtractImageAndPalette(
+                    bmp,
+                    ImageConstant.SpriteSize,
+                    ImageConstant.SpriteSize,
+                    out byte[] imageByteArray,
+                    out byte[] paletteByteArray))
+                {
+                    return;
+                }
+
+                bool isImage = importKind == Sprite.Image;
+                string targetName = isImage
+                    ? "Image"
+                    : "Palette";
+                string desc =
+                    $"[{this.Text}] Import {targetName} (ID:{_currentSpriteIndex:D4})";
+
+                // Compress
+                byte[] compressedData = isImage
+                    ? ImageHelper.CompressLZ77(imageByteArray)
+                    : ImageHelper.CompressPalette(paletteByteArray);
+
+                // Create a combined command
+                var targetEntry = isImage
+                    ? _image.Entries[_currentSpriteIndex][nameof(TrainerSpriteImage.SpriteImageOffset)]
+                    : _palette.Entries[_currentSpriteIndex][nameof(TrainerSpritePalette.SpritePaletteOffset)];
+                var targetData = isImage
+                    ? _imageData
+                    : _paletteData;
+                var combine = new CombinedCommand(desc);
+                combine.Add(targetEntry.CreateUpdateCommand(newOffset, desc)); // offset
+                combine.Add(targetData.Update(newOffset, compressedData, desc)); // data
+
+                if (combine.HasCommands)
+                {
+                    SharedData.History.PushCommand(combine);
+                }
             }
         }
     }
