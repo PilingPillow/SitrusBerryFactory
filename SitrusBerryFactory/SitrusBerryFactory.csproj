@@ -136,6 +136,12 @@
     <Compile Include="_utilities\_customCtrls\StrTextBox.cs">
       <SubType>Component</SubType>
     </Compile>
+    <Compile Include="_utilities\_quickInput\QuickInputForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="_utilities\_quickInput\QuickInputForm.Designer.cs">
+      <DependentUpon>QuickInputForm.cs</DependentUpon>
+    </Compile>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
@@ -155,6 +161,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="_forms\TrainerSprite.resx">
       <DependentUpon>TrainerSprite.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="_utilities\_quickInput\QuickInputForm.resx">
+      <DependentUpon>QuickInputForm.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
