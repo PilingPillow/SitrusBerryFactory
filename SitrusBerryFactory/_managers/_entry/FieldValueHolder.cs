@@ -117,7 +117,10 @@ namespace SitrusBerryFactory._managers._entry
             byte[] newBinary = BinaryData;
 
             // Ignores if the same
-            if (oldBinary.SequenceEqual(newBinary)) return null;
+            if (oldBinary.SequenceEqual(newBinary))
+            {
+                return null;
+            }
 
             return new FieldValueCommand(
                 this,

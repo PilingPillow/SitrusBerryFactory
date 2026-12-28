@@ -32,7 +32,10 @@ namespace SitrusBerryFactory._managers._history
 
         public void Undo()
         {
-            if (!CanUndo) return;
+            if (!CanUndo)
+            {
+                return;
+            }
 
             ExecuteAndNotify(() =>
             {
@@ -43,7 +46,10 @@ namespace SitrusBerryFactory._managers._history
 
         public void Redo()
         {
-            if (!CanRedo) return;
+            if (!CanRedo)
+            {
+                return;
+            }
 
             ExecuteAndNotify(() =>
             {
